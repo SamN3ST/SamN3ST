@@ -1,0 +1,103 @@
+[
+  {
+    "slug": "ceci",
+    "name": "CECI — SaaS Offline-First PWA de Inventário & Eventos",
+    "tagline": "Plataforma resiliente para operação contínua de inventário e eventos em ambientes com conectividade intermitente ou nula (Etapa 1 do MVP Validada).",
+    "status": "active-development",
+    "problem": "Operações logísticas de eventos e controle de inventário em campo sofrem com quedas constantes de rede móvel/Wi-Fi, causando perda de lançamentos, inconsistência de estoque por concorrência e bloqueio operacional em sistemas web tradicionais dependentes de conexão síncrona.",
+    "solution": "Monorepo Docker Compose com Nginx HTTPS local, backend Laravel 12 API-Only (PHP 8.4-FPM Alpine com Imagick/Opcache, Actions/Services/DTOs 100% Early Return), PostgreSQL 18 com chaves UUID v7, Redis/Horizon e frontend React 18 PWA (Design System Editorial Moderno, 109 assets em precache no Service Worker e persistência IndexedDB via Dexie.js).",
+    "stack": [
+      "Laravel 12 API-Only",
+      "PHP 8.4-FPM Alpine",
+      "React 18 PWA",
+      "TypeScript",
+      "PostgreSQL 18 (UUID v7)",
+      "Dexie.js (IndexedDB)",
+      "Redis 7 + Horizon",
+      "Tailwind CSS",
+      "Docker + Nginx HTTPS",
+      "Playwright E2E"
+    ],
+    "architecture": [
+      {
+        "layer": "Edge & Offline Client (PWA)",
+        "tech": "React 18 + Tailwind Editorial Design System + SW (109 assets) + Dexie.js",
+        "responsibility": "Precache completo da aplicação via Service Worker, persistência local em IndexedDB, suporte Light/Dark Mode e operação contínua em modo offline."
+      },
+      {
+        "layer": "API Gateway & Core Domain",
+        "tech": "Laravel 12 API-Only (PHP 8.4-FPM Alpine) + Sanctum + Actions/Services/DTOs",
+        "responsibility": "Autenticação Sanctum, endpoints RESTful idempotentes, isolamento de domínio com padrão 100% Early Return e suíte de testes automatizados (8 testes passando)."
+      },
+      {
+        "layer": "Primary Persistence",
+        "tech": "PostgreSQL 18 (UUID v7 + JSONB)",
+        "responsibility": "Chaves primárias UUID v7 ordenáveis temporalmente sem fragmentação de índice B-Tree, auditoria transacional e integridade referencial."
+      },
+      {
+        "layer": "Async Queue & Telemetry",
+        "tech": "Redis 7 + Laravel Horizon",
+        "responsibility": "Processamento assíncrono de filas, reconciliação de sincronização offline e monitoramento de jobs."
+      },
+      {
+        "layer": "Container Infrastructure & E2E QA",
+        "tech": "Docker Compose + Nginx HTTPS Local + Imagick/Opcache + Playwright E2E",
+        "responsibility": "Ambiente HTTPS local paritário com produção e testes E2E Playwright validando Login, Dashboard, alternância Light/Dark e Modo Offline."
+      }
+    ],
+    "highlights": [
+      "Etapa 1 do MVP concluída: Monorepo Docker Compose com Nginx HTTPS, PHP 8.4-FPM Alpine (Imagick/Opcache), PostgreSQL 18 UUID v7 e Redis/Horizon.",
+      "Backend Laravel 12 API-Only com Sanctum e camadas Actions/Services/DTOs seguindo 100% Early Return (8 testes automatizados passando).",
+      "Frontend React 18 PWA com Design System Editorial Moderno, 109 assets cacheados via Service Worker e banco local IndexedDB com Dexie.js.",
+      "Suíte Playwright E2E automatizada validando fluxos completos de Login, Dashboard, tema Light/Dark e resiliência em Modo Offline."
+    ],
+    "featured": true
+  },
+  {
+    "slug": "portifolio",
+    "name": "Portfólio de Engenharia & Devlog Técnico Automatizado",
+    "tagline": "Vitrine pública orientada a arquitetura real com pipeline automatizado de documentação de entregas de engenharia.",
+    "status": "production",
+    "problem": "Portfólios tradicionais exibem apenas capturas estáticas ou projetos desatualizados, sem demonstrar como o engenheiro estrutura camadas de sistema, toma decisões arquiteturais ou evolui produtos reais ao longo do tempo.",
+    "solution": "Aplicação React 18 + TypeScript com identidade Technical Blueprint, catálogo tipado de arquitetura em camadas e integração direta com fluxo de agentes via skill dedicada (registrar-progresso) para publicar entregas reais no GitHub Pages.",
+    "stack": [
+      "React 18",
+      "TypeScript 5",
+      "Vite 5",
+      "Tailwind CSS 3.4",
+      "Lucide Icons",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
+    "architecture": [
+      {
+        "layer": "Presentation & Blueprint UI",
+        "tech": "React 18 + Tailwind CSS 3.4 (Dark/Light Mode)",
+        "responsibility": "Interface responsiva de alto contraste para leitura rápida por recrutadores e exploração técnica profunda por Tech Leads."
+      },
+      {
+        "layer": "Typed Data Contracts",
+        "tech": "TypeScript 5 Strict + Static JSON Catalogs",
+        "responsibility": "Validação em tempo de build dos contratos Project, ArchitectureLayer e DevlogEntry com zero overhead de runtime."
+      },
+      {
+        "layer": "Automated Devlog Skill",
+        "tech": "Agent Governance (.agents/skills/registrar-progresso)",
+        "responsibility": "Padronização e sanitização automática de novos registros técnicos a partir das entregas validadas nos projetos do workspace."
+      },
+      {
+        "layer": "CI/CD Pipeline",
+        "tech": "GitHub Actions + GitHub Pages Artifact Deploy",
+        "responsibility": "Verificação de tipos, build otimizado Vite e publicação estática contínua a cada push autorizado na branch main."
+      }
+    ],
+    "highlights": [
+      "Padrão estrito de Guard Clauses (Early Return) e lookup maps em toda a base TypeScript/React para máxima legibilidade.",
+      "Filtro combinável em tempo real no Devlog por projeto, categoria de engenharia e busca textual.",
+      "Alternância instantânea entre Dark Mode (Blueprint Slate) e Light Mode (Editorial Paper) com persistência em localStorage."
+    ],
+    "repositoryUrl": "https://github.com/SamN3ST/portifolio",
+    "liveUrl": "https://samn3st.github.io/portifolio/",
+    "featured": true
+  }
+]
