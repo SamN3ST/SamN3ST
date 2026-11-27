@@ -37,7 +37,7 @@ export function ContactFooter() {
               </a>
 
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/in/siernest/"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors hover:border-sky-500/50"
@@ -48,11 +48,11 @@ export function ContactFooter() {
               </a>
 
               <a
-                href="mailto:contato@ernest.dev"
+                href="mailto:samuel.i.ernest@gmail.com"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors hover:border-sky-500/50"
               >
                 <Mail className="h-4 w-4 text-emerald-500" />
-                <span>E-mail Técnico</span>
+                <span>E-mail</span>
               </a>
             </div>
           </div>
