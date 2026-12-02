@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026-12-02",
+    "project": "Prévio",
+    "what": "Configuração inicial do repositório, pipeline CI e quebra do backlog inicial em issues técnicas.",
+    "how": "Workflow no GitHub Actions validando dart format, dart analyze e flutter test em Pull Requests; definição das primeiras fases cobrindo setup Flutter, persistência local com Drift e regras de acesso RLS no Supabase.",
+    "stack": ["Flutter", "Dart", "Drift (SQLite)", "Supabase", "GitHub Actions"]
+  },
+  {
+    "date": "2026-11-27",
+    "project": "CECI",
+    "what": "Conclusão da base inicial do MVP com ambiente Docker HTTPS, API Laravel e validação E2E em modo offline.",
+    "how": "Containers Docker Compose com Nginx HTTPS, PHP-FPM, PostgreSQL e Redis; API com Sanctum validada por testes backend e suíte Playwright verificando login, navegação e comportamento sem conexão.",
+    "stack": ["Laravel", "PHP", "PostgreSQL", "Redis", "React", "Dexie.js", "Docker", "Playwright"]
+  },
+  {
+    "date": "2026-11-26",
+    "project": "CECI",
+    "what": "Armazenamento local e fila de sincronização offline no frontend PWA.",
+    "how": "Modelagem do banco local no navegador com Dexie.js (IndexedDB) para guardar alterações feitas sem rede e enviar ao backend após reconexão.",
+    "stack": ["React", "TypeScript", "Dexie.js", "IndexedDB", "Service Worker"]
+  },
+  {
+    "date": "2026-11-24",
+    "project": "CECI",
+    "what": "Estrutura inicial da API Laravel, banco PostgreSQL e ambiente local com TLS.",
+    "how": "Migrations iniciais no PostgreSQL, configuração de filas com Redis e proxy Nginx HTTPS no Docker Compose para permitir testes reais de Service Worker localmente.",
+    "stack": ["Laravel", "PHP", "PostgreSQL", "Redis", "Docker", "Nginx"]
+  }
+]

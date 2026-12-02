@@ -1,14 +1,11 @@
-<!-- ARQUIVO GERADO AUTOMATICAMENTE POR scripts/sync-readme.mjs -->
-<!-- Edite src/data/profile.json, src/data/projects.json ou src/data/devlog.json e rode npm run sync:readme -->
+<!-- ARQUIVO GERADO AUTOMATICAMENTE POR scripts/generate-readme.mjs -->
+<!-- Edite data/profile.json, data/projects.json ou data/updates.json e rode: node scripts/generate-readme.mjs -->
 
 ## Samuel Ernest
 
-**Desenvolvedor Backend PHP / Full-Stack** — Trabalho principalmente com PHP, CodeIgniter, PostgreSQL, APIs REST e otimização de consultas SQL, além de manutenção de sistemas web e versionamento com Git. Nos projetos pessoais atuais, venho utilizando Laravel, React, TypeScript e Flutter.
+**Desenvolvedor Backend PHP / Full-Stack** — Trabalho principalmente com PHP, CodeIgniter, PostgreSQL, APIs REST e otimização de consultas SQL, além de manutenção de sistemas web e versionamento com Git. Abaixo registro de forma direta o que venho construindo nos meus projetos privados, como abordo cada problema técnico e quais limitações ainda existem.
 
 <p>
-  <a href="https://samn3st.github.io/portifolio/" target="_blank">
-    <img src="https://img.shields.io/badge/Portf%C3%B3lio-Online-0284C7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfólio Online" />
-  </a>
   <a href="https://www.linkedin.com/in/siernest/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-siernest-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
@@ -22,24 +19,19 @@
 
 ---
 
-### Resumo técnico
+### Stack & Versionamento
 
 ```ts
-const samuel = {
-  role: "Desenvolvedor Backend PHP / Full-Stack",
+const stack = {
   experience: {
-    backend: ["PHP", "CodeIgniter", "APIs REST"],
-    database: ["PostgreSQL", "SQL Tuning", "JasperReports"],
+    backend: ["PHP", "CodeIgniter", "APIs REST", "Processos em background"],
+    database: ["PostgreSQL", "SQL Tuning", "Modelagem de dados", "JasperReports"],
     frontend: ["JavaScript", "Vue.js", "jQuery", "HTML5", "CSS3"],
     versioningAndInfra: ["Git", "GitHub", "Docker", "Linux"],
   },
-  currentProjects: ["Laravel", "React", "TypeScript", "Flutter", "SQLite", "Supabase"],
+  currentProjects: ["Laravel", "React", "TypeScript", "Flutter", "Dart", "SQLite (Drift)", "Supabase", "GitHub Actions", "Playwright"],
 };
 ```
-
----
-
-### Stack de experiência & versionamento
 
 **Base prática**
 
@@ -49,46 +41,86 @@ const samuel = {
 
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
-**Em uso nos projetos pessoais atuais**
+**Em uso nos projetos atuais**
 
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
 ---
 
-### Projetos atuais
+### O que estou construindo (projetos privados)
 
-| Projeto | Descrição | Stack | Status | Link |
-| :--- | :--- | :--- | :--- | :--- |
-| **CECI** | Projeto pessoal de controle de inventário e eventos com funcionamento offline (PWA). | `PHP, Laravel, React, TypeScript, PostgreSQL` | Em desenvolvimento | Privado |
-| **Prévio** | Projeto pessoal em início de desenvolvimento para planejamento financeiro mobile, sem conexão bancária. | `Flutter, Dart, Riverpod, Drift (SQLite), Supabase` | Em desenvolvimento | Privado |
-| **Portfólio** | Site estático publicado no GitHub Pages com README gerado a partir de arquivos JSON. | `React, TypeScript, Vite, Tailwind CSS, Node.js` | Online | [Site](https://samn3st.github.io/portifolio/) · [Código](https://github.com/SamN3ST/portifolio) |
+Os repositórios abaixo são privados, mas registro aqui o problema que cada um resolve, como está sendo construído, como é testado e quais limitações ainda existem.
+
+#### CECI — Controle de Inventário e Eventos
+_Repositório privado · Em desenvolvimento (Etapa 1 do MVP concluída)_
+
+**Problema:** Operações de estoque e eventos em campo falham quando a internet oscila, perdendo registros ou travando o uso em sistemas web comuns.
+
+**Como está sendo construído:**
+- API em Laravel com autenticação Sanctum, validação de entrada e regras de negócio separadas da camada HTTP.
+- PostgreSQL para persistência relacional (com migrations) e Redis para processamento assíncrono em fila.
+- Frontend React PWA com Service Worker e armazenamento local no IndexedDB (Dexie.js) para registrar ações offline e sincronizar quando a rede volta.
+- Ambiente local padronizado em Docker Compose com proxy reverso Nginx em HTTPS.
+
+**Validação e testes:**
+- Testes automatizados no backend cobrindo autenticação e endpoints iniciais.
+- Testes E2E com Playwright cobrindo login, dashboard e operação em modo offline.
+- Fluxo em feature branches com commits semânticos e revisão via Pull Requests.
+
+**Limitações conhecidas:**
+- Ainda não possui testes automatizados de concorrência para movimentações simultâneas do mesmo item de estoque.
+- A sincronização offline ainda usa fila simples; resolução de conflitos entre múltiplos dispositivos editando o mesmo registro simultaneamente ainda será implementada.
+- O módulo completo de movimentações e relatórios ainda está nas próximas etapas do backlog.
+
+**Stack:** `PHP` `Laravel` `PostgreSQL` `Redis` `React` `TypeScript` `Dexie.js` `Docker` `Playwright`
+
+---
+
+#### Prévio — Planejamento Financeiro Mobile
+_Repositório privado · Fase inicial (estrutura e CI configurados)_
+
+**Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.
+
+**Como está sendo construído:**
+- Aplicativo Flutter organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod.
+- Persistência local offline-first em SQLite usando Drift, com valores financeiros modelados em centavos inteiros para evitar erros de ponto flutuante.
+- Backend no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária.
+
+**Validação e testes:**
+- Pipeline de CI no GitHub Actions configurado para rodar formatação (dart format), análise estática (dart analyze) e testes (flutter test) em Pull Requests.
+- Escopo dividido em issues técnicas menores com dependências mapeadas antes de codar as telas.
+
+**Limitações conhecidas:**
+- Projeto em estágio inicial: a estrutura do repositório, governança e CI estão prontos, mas as telas, o schema local no Drift e o motor de cálculo ainda serão implementados nas próximas issues.
+- Ainda não há sincronização offline-para-nuvem nem exportação JSON/CSV implementadas.
+
+**Stack:** `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase` `PostgreSQL` `GitHub Actions`
 
 ---
 
 ### Atualizações recentes
 
-- **2026-12-02 — Portfólio:** Revisão de conteúdo, separação de stacks e geração automática de README<br/>Simplificação dos textos do portfólio separando a base de experiência profissional (PHP, CodeIgniter, PostgreSQL, Git) das tecnologias usadas nos projetos atuais, com geração automática do README.<br/>`React` `TypeScript` `Tailwind CSS` `Node.js` `GitHub Actions`
-- **2026-12-02 — Prévio:** Setup inicial do repositório e pipeline CI<br/>Criação da estrutura base do projeto Prévio em Flutter, configuração de CI no GitHub Actions e organização do backlog inicial em issues.<br/>`Flutter` `Dart` `Drift (SQLite)` `Supabase` `GitHub Actions`
-- **2026-11-27 — CECI:** Etapa 1 do MVP: Docker HTTPS, API Laravel e PWA offline<br/>Fechamento da base inicial do CECI com ambiente Docker HTTPS, API Laravel com PostgreSQL, frontend React PWA com armazenamento local e testes automatizados.<br/>`Laravel` `PHP` `PostgreSQL` `Redis` `React` `Dexie.js`
-- **2026-11-26 — CECI:** Persistência local com IndexedDB (Dexie.js) e fila offline<br/>Implementação da camada local no frontend React para registrar movimentações offline e sincronizar quando a conexão retorna.<br/>`React` `TypeScript` `Dexie.js` `IndexedDB` `Service Worker`
-- **2026-11-24 — CECI:** Estrutura inicial do backend Laravel, PostgreSQL e Docker<br/>Configuração da API Laravel com PostgreSQL, Redis e containers Docker com TLS local para suportar Service Workers em desenvolvimento.<br/>`Laravel` `PHP` `PostgreSQL` `Redis` `Docker` `Nginx`
-
-Site: [https://samn3st.github.io/portifolio/](https://samn3st.github.io/portifolio/)
+- **2026-12-02 — Prévio:** Configuração inicial do repositório, pipeline CI e quebra do backlog inicial em issues técnicas.
+  - _Como:_ Workflow no GitHub Actions validando dart format, dart analyze e flutter test em Pull Requests; definição das primeiras fases cobrindo setup Flutter, persistência local com Drift e regras de acesso RLS no Supabase.
+  - _Stack:_ `Flutter` `Dart` `Drift (SQLite)` `Supabase` `GitHub Actions`
+- **2026-11-27 — CECI:** Conclusão da base inicial do MVP com ambiente Docker HTTPS, API Laravel e validação E2E em modo offline.
+  - _Como:_ Containers Docker Compose com Nginx HTTPS, PHP-FPM, PostgreSQL e Redis; API com Sanctum validada por testes backend e suíte Playwright verificando login, navegação e comportamento sem conexão.
+  - _Stack:_ `Laravel` `PHP` `PostgreSQL` `Redis` `React` `Dexie.js` `Docker` `Playwright`
+- **2026-11-26 — CECI:** Armazenamento local e fila de sincronização offline no frontend PWA.
+  - _Como:_ Modelagem do banco local no navegador com Dexie.js (IndexedDB) para guardar alterações feitas sem rede e enviar ao backend após reconexão.
+  - _Stack:_ `React` `TypeScript` `Dexie.js` `IndexedDB` `Service Worker`
+- **2026-11-24 — CECI:** Estrutura inicial da API Laravel, banco PostgreSQL e ambiente local com TLS.
+  - _Como:_ Migrations iniciais no PostgreSQL, configuração de filas com Redis e proxy Nginx HTTPS no Docker Compose para permitir testes reais de Service Worker localmente.
+  - _Stack:_ `Laravel` `PHP` `PostgreSQL` `Redis` `Docker` `Nginx`
 
 <details>
-<summary>Execução local</summary>
+<summary>Como atualizar este README</summary>
+
+Edite os arquivos em `data/` e execute:
 
 ```bash
-npm install
-npm run dev
-```
-
-Para atualizar `README.md` e `PROFILE_README.md` após editar `src/data/*.json`:
-
-```bash
-npm run sync:readme
-npm run typecheck
-npm run build
+node scripts/generate-readme.mjs
+node scripts/generate-readme.mjs --check
 ```
 
 </details>

@@ -1,71 +1,25 @@
 {
   "name": "Samuel Ernest",
-  "shortName": "Samuel",
   "role": "Desenvolvedor Backend PHP / Full-Stack",
-  "greeting": "Samuel Ernest",
-  "bio": "Trabalho principalmente com PHP, CodeIgniter, PostgreSQL, APIs REST e otimização de consultas SQL, além de manutenção de sistemas web e versionamento com Git. Nos projetos pessoais atuais, venho utilizando Laravel, React, TypeScript e Flutter.",
-  "availability": "Estância Velha, RS",
+  "bio": "Trabalho principalmente com PHP, CodeIgniter, PostgreSQL, APIs REST e otimização de consultas SQL, além de manutenção de sistemas web e versionamento com Git. Abaixo registro de forma direta o que venho construindo nos meus projetos privados, como abordo cada problema técnico e quais limitações ainda existem.",
   "links": {
-    "portfolioUrl": "https://samn3st.github.io/portifolio/",
-    "githubUrl": "https://github.com/SamN3ST",
-    "githubHandle": "SamN3ST",
     "linkedinUrl": "https://www.linkedin.com/in/siernest/",
     "linkedinHandle": "siernest",
+    "githubUrl": "https://github.com/SamN3ST",
+    "githubHandle": "SamN3ST",
     "email": "samuel.i.ernest@gmail.com"
   },
-  "codeProfile": {
-    "role": "Desenvolvedor Backend PHP / Full-Stack",
+  "stack": {
     "experience": {
-      "backend": ["PHP", "CodeIgniter", "APIs REST"],
-      "database": ["PostgreSQL", "SQL Tuning", "JasperReports"],
+      "backend": ["PHP", "CodeIgniter", "APIs REST", "Processos em background"],
+      "database": ["PostgreSQL", "SQL Tuning", "Modelagem de dados", "JasperReports"],
       "frontend": ["JavaScript", "Vue.js", "jQuery", "HTML5", "CSS3"],
       "versioningAndInfra": ["Git", "GitHub", "Docker", "Linux"]
     },
-    "currentProjects": ["Laravel", "React", "TypeScript", "Flutter", "SQLite", "Supabase"]
-  },
-  "experienceSkills": [
-    {
-      "id": "backend",
-      "title": "Backend & APIs",
-      "items": [
-        "PHP",
-        "CodeIgniter",
-        "APIs REST",
-        "Processos em background",
-        "Integração de sistemas",
-        "Manutenção e refatoração de legado"
-      ]
-    },
-    {
-      "id": "database",
-      "title": "Banco de Dados & Relatórios",
-      "items": [
-        "PostgreSQL",
-        "SQL",
-        "SQL Tuning",
-        "Modelagem de dados",
-        "JasperReports"
-      ]
-    },
-    {
-      "id": "frontend",
-      "title": "Frontend Web",
-      "items": ["JavaScript", "Vue.js", "jQuery", "HTML5", "CSS3"]
-    },
-    {
-      "id": "versioning-infra",
-      "title": "Versionamento & Ambiente",
-      "items": ["Git", "GitHub", "Branches & Pull Requests", "Docker", "Linux"]
-    }
-  ],
-  "currentProjectsStack": {
-    "title": "Em uso nos projetos pessoais atuais",
-    "subtitle": "Tecnologias aplicadas de forma prática nos repositórios em andamento abaixo.",
-    "items": [
+    "currentProjects": [
       "Laravel",
       "React",
       "TypeScript",
-      "Tailwind CSS",
       "Flutter",
       "Dart",
       "SQLite (Drift)",
@@ -74,7 +28,7 @@
       "Playwright"
     ]
   },
-  "readmeBadges": {
+  "badges": {
     "experience": [
       { "label": "PHP", "color": "777BB4", "logo": "php", "logoColor": "white" },
       { "label": "CodeIgniter", "color": "EF4223", "logo": "codeigniter", "logoColor": "white" },
