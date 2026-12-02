@@ -72,11 +72,11 @@ function renderDevlogItem(entry) {
   return `- **${entry.date} — ${entry.projectName}:** ${entry.title}<br/>${entry.summary}<br/>${stackLine}`;
 }
 
-function buildReadme(profile, projects, devlog) {
+function buildCoreSections(profile, projects, devlog) {
   const recentEntries = devlog.slice(0, 5);
   const { links, readmeBadges } = profile;
 
-  const sections = [
+  return [
     '<!-- ARQUIVO GERADO AUTOMATICAMENTE POR scripts/sync-readme.mjs -->',
     '<!-- Edite src/data/profile.json, src/data/projects.json ou src/data/devlog.json e rode npm run sync:readme -->',
     '',
@@ -99,7 +99,7 @@ function buildReadme(profile, projects, devlog) {
     '  </a>',
     '</p>',
     '',
-    `> **Recrutadores e RH:** você não precisa baixar nem rodar nada — acesse a versão interativa pronta em **[${links.portfolioUrl}](${links.portfolioUrl})** ou veja o resumo completo logo abaixo.`,
+    `> **Recrutadores e RH:** acesse a versão interativa pronta em **[${links.portfolioUrl}](${links.portfolioUrl})** ou veja o resumo completo logo abaixo — sem precisar baixar nem rodar nada.`,
     '',
     '---',
     '',
@@ -150,6 +150,12 @@ function buildReadme(profile, projects, devlog) {
     '---',
     '',
     `💬 *Gosto de trocar ideias sobre tecnologia, arquitetura e oportunidades — fique à vontade para chamar no [LinkedIn](${links.linkedinUrl}) ou por [e-mail](mailto:${links.email})!*`,
+  ];
+}
+
+function buildRepoReadme(profile, projects, devlog) {
+  const sections = [
+    ...buildCoreSections(profile, projects, devlog),
     '',
     '<details>',
     '<summary>Para desenvolvedores: como rodar este portfólio localmente</summary>',
@@ -159,7 +165,7 @@ function buildReadme(profile, projects, devlog) {
     'npm run dev',
     '```',
     '',
-    'Para sincronizar este `README.md` após alterar `src/data/*.json`:',
+    'Para sincronizar `README.md` e `PROFILE_README.md` após alterar `src/data/*.json`:',
     '',
     '```bash',
     'npm run sync:readme',
@@ -174,15 +180,23 @@ function buildReadme(profile, projects, devlog) {
   return sections.join('\n');
 }
 
+function buildProfileReadme(profile, projects, devlog) {
+  const sections = [...buildCoreSections(profile, projects, devlog), ''];
+  return sections.join('\n');
+}
+
 function main() {
   const profile = readJson('src/data/profile.json');
   const projects = readJson('src/data/projects.json');
   const devlog = readJson('src/data/devlog.json');
 
-  const readmeContent = buildReadme(profile, projects, devlog);
-  const readmePath = resolve(rootDir, 'README.md');
-  writeFileSync(readmePath, readmeContent, 'utf8');
-  console.log('README.md sincronizado com sucesso a partir de src/data/*.json');
+  writeFileSync(resolve(rootDir, 'README.md'), buildRepoReadme(profile, projects, devlog), 'utf8');
+  writeFileSync(
+    resolve(rootDir, 'PROFILE_README.md'),
+    buildProfileReadme(profile, projects, devlog),
+    'utf8'
+  );
+  console.log('README.md e PROFILE_README.md sincronizados com sucesso a partir de src/data/*.json');
 }
 
 main();

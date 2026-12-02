@@ -20,7 +20,7 @@
   </a>
 </p>
 
-> **Recrutadores e RH:** você não precisa baixar nem rodar nada — acesse a versão interativa pronta em **[https://samn3st.github.io/portifolio/](https://samn3st.github.io/portifolio/)** ou veja o resumo completo logo abaixo.
+> **Recrutadores e RH:** acesse a versão interativa pronta em **[https://samn3st.github.io/portifolio/](https://samn3st.github.io/portifolio/)** ou veja o resumo completo logo abaixo — sem precisar baixar nem rodar nada.
 
 ---
 
@@ -97,7 +97,7 @@ npm install
 npm run dev
 ```
 
-Para sincronizar este `README.md` após alterar `src/data/*.json`:
+Para sincronizar `README.md` e `PROFILE_README.md` após alterar `src/data/*.json`:
 
 ```bash
 npm run sync:readme
