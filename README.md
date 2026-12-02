@@ -29,7 +29,7 @@ const stack = {
     frontend: ["JavaScript", "Vue.js", "jQuery", "HTML5", "CSS3"],
     versioningAndInfra: ["Git", "GitHub", "Docker", "Linux"],
   },
-  currentProjects: ["Laravel", "React", "TypeScript", "Flutter", "Dart", "SQLite (Drift)", "Supabase", "GitHub Actions", "Playwright"],
+  currentProjects: ["Laravel", "React", "TypeScript", "Flutter", "Dart", "Riverpod", "SQLite (Drift)", "Supabase", "GitHub Actions", "Playwright"],
 };
 ```
 
@@ -77,29 +77,33 @@ _Repositório privado · Em desenvolvimento (Etapa 1 do MVP concluída)_
 ---
 
 #### Prévio — Planejamento Financeiro Mobile
-_Repositório privado · Fase inicial (estrutura e CI configurados)_
+_Repositório privado · Em desenvolvimento (Fase 1 — bootstrap Flutter e CI ativos)_
 
 **Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.
 
 **Como está sendo construído:**
-- Aplicativo Flutter organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod.
-- Persistência local offline-first em SQLite usando Drift, com valores financeiros modelados em centavos inteiros para evitar erros de ponto flutuante.
-- Backend no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária.
+- Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod e tema Material 3 (Light/Dark com figuras tabulares para leitura financeira).
+- Contratos base de persistência, segurança e sincronização com valores monetários tipados em centavos inteiros (int) para evitar erros de ponto flutuante, preparando a camada offline-first em SQLite (Drift).
+- Backend planejado no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária.
 
 **Validação e testes:**
-- Pipeline de CI no GitHub Actions configurado para rodar formatação (dart format), análise estática (dart analyze) e testes (flutter test) em Pull Requests.
-- Escopo dividido em issues técnicas menores com dependências mapeadas antes de codar as telas.
+- Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze com strict-casts, strict-inference e strict-raw-types) e testes (flutter test) em Pull Requests.
+- Smoke tests permanentes cobrindo inicialização sob ProviderScope, tema, navegação reativa, roteamento e aritmética inteira em centavos.
+- Escopo dividido em issues técnicas menores com dependências mapeadas e entregas via feature branches e Draft Pull Requests.
 
 **Limitações conhecidas:**
-- Projeto em estágio inicial: a estrutura do repositório, governança e CI estão prontos, mas as telas, o schema local no Drift e o motor de cálculo ainda serão implementados nas próximas issues.
-- Ainda não há sincronização offline-para-nuvem nem exportação JSON/CSV implementadas.
+- A entrega atual cobre o bootstrap estrutural e a validação do CI (Fase 1); persistência local com Drift e o motor financeiro de juros compostos ainda serão implementados nas próximas issues.
+- Ainda não há integração com Supabase/RLS, autenticação, sincronização offline-para-nuvem, exportação JSON/CSV, monetização ou assets de marca/Play Store.
 
-**Stack:** `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase` `PostgreSQL` `GitHub Actions`
+**Stack:** `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase` `PostgreSQL` `GitHub Actions`
 
 ---
 
 ### Atualizações recentes
 
+- **2026-12-02 — Prévio:** Bootstrap do aplicativo mobile Flutter com arquitetura Feature-First + Riverpod, tema Material 3 (Light/Dark com figuras tabulares), contratos base e ativação integral do pipeline de CI.
+  - _Como:_ Scaffold Android/iOS em Flutter 3.44 / Dart 3.12, valores monetários tipados em centavos inteiros, análise estática estrita (strict-casts, strict-inference, strict-raw-types) e smoke tests cobrindo ProviderScope, tema, navegação e aritmética em centavos — validados no CI com dart format, dart analyze (0 issues) e flutter test (6/6 passando).
+  - _Stack:_ `Flutter` `Dart` `Riverpod` `Material 3` `GitHub Actions`
 - **2026-12-02 — Prévio:** Configuração inicial do repositório, pipeline CI e quebra do backlog inicial em issues técnicas.
   - _Como:_ Workflow no GitHub Actions validando dart format, dart analyze e flutter test em Pull Requests; definição das primeiras fases cobrindo setup Flutter, persistência local com Drift e regras de acesso RLS no Supabase.
   - _Stack:_ `Flutter` `Dart` `Drift (SQLite)` `Supabase` `GitHub Actions`

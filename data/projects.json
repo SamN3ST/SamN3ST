@@ -37,25 +37,27 @@
     "slug": "previo-app",
     "name": "Prévio — Planejamento Financeiro Mobile",
     "visibility": "Repositório privado",
-    "status": "Fase inicial (estrutura e CI configurados)",
+    "status": "Em desenvolvimento (Fase 1 — bootstrap Flutter e CI ativos)",
     "problem": "Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.",
     "approach": [
-      "Aplicativo Flutter organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod.",
-      "Persistência local offline-first em SQLite usando Drift, com valores financeiros modelados em centavos inteiros para evitar erros de ponto flutuante.",
-      "Backend no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária."
+      "Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod e tema Material 3 (Light/Dark com figuras tabulares para leitura financeira).",
+      "Contratos base de persistência, segurança e sincronização com valores monetários tipados em centavos inteiros (int) para evitar erros de ponto flutuante, preparando a camada offline-first em SQLite (Drift).",
+      "Backend planejado no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária."
     ],
     "validation": [
-      "Pipeline de CI no GitHub Actions configurado para rodar formatação (dart format), análise estática (dart analyze) e testes (flutter test) em Pull Requests.",
-      "Escopo dividido em issues técnicas menores com dependências mapeadas antes de codar as telas."
+      "Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze com strict-casts, strict-inference e strict-raw-types) e testes (flutter test) em Pull Requests.",
+      "Smoke tests permanentes cobrindo inicialização sob ProviderScope, tema, navegação reativa, roteamento e aritmética inteira em centavos.",
+      "Escopo dividido em issues técnicas menores com dependências mapeadas e entregas via feature branches e Draft Pull Requests."
     ],
     "knownLimitations": [
-      "Projeto em estágio inicial: a estrutura do repositório, governança e CI estão prontos, mas as telas, o schema local no Drift e o motor de cálculo ainda serão implementados nas próximas issues.",
-      "Ainda não há sincronização offline-para-nuvem nem exportação JSON/CSV implementadas."
+      "A entrega atual cobre o bootstrap estrutural e a validação do CI (Fase 1); persistência local com Drift e o motor financeiro de juros compostos ainda serão implementados nas próximas issues.",
+      "Ainda não há integração com Supabase/RLS, autenticação, sincronização offline-para-nuvem, exportação JSON/CSV, monetização ou assets de marca/Play Store."
     ],
     "stack": [
       "Flutter",
       "Dart",
       "Riverpod",
+      "Material 3",
       "Drift (SQLite)",
       "Supabase",
       "PostgreSQL",

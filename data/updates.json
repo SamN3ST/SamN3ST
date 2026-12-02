@@ -2,6 +2,13 @@
   {
     "date": "2026-12-02",
     "project": "Prévio",
+    "what": "Bootstrap do aplicativo mobile Flutter com arquitetura Feature-First + Riverpod, tema Material 3 (Light/Dark com figuras tabulares), contratos base e ativação integral do pipeline de CI.",
+    "how": "Scaffold Android/iOS em Flutter 3.44 / Dart 3.12, valores monetários tipados em centavos inteiros, análise estática estrita (strict-casts, strict-inference, strict-raw-types) e smoke tests cobrindo ProviderScope, tema, navegação e aritmética em centavos — validados no CI com dart format, dart analyze (0 issues) e flutter test (6/6 passando).",
+    "stack": ["Flutter", "Dart", "Riverpod", "Material 3", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-02",
+    "project": "Prévio",
     "what": "Configuração inicial do repositório, pipeline CI e quebra do backlog inicial em issues técnicas.",
     "how": "Workflow no GitHub Actions validando dart format, dart analyze e flutter test em Pull Requests; definição das primeiras fases cobrindo setup Flutter, persistência local com Drift e regras de acesso RLS no Supabase.",
     "stack": ["Flutter", "Dart", "Drift (SQLite)", "Supabase", "GitHub Actions"]
