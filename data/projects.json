@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "ceci",
+    "name": "CECI — Controle de Inventário e Eventos",
+    "visibility": "Repositório privado",
+    "status": "Em desenvolvimento (Etapa 1 do MVP concluída)",
+    "problem": "Operações de estoque e eventos em campo falham quando a internet oscila, perdendo registros ou travando o uso em sistemas web comuns.",
+    "approach": [
+      "API em Laravel com autenticação Sanctum, validação de entrada e regras de negócio separadas da camada HTTP.",
+      "PostgreSQL para persistência relacional (com migrations) e Redis para processamento assíncrono em fila.",
+      "Frontend React PWA com Service Worker e armazenamento local no IndexedDB (Dexie.js) para registrar ações offline e sincronizar quando a rede volta.",
+      "Ambiente local padronizado em Docker Compose com proxy reverso Nginx em HTTPS."
+    ],
+    "validation": [
+      "Testes automatizados no backend cobrindo autenticação e endpoints iniciais.",
+      "Testes E2E com Playwright cobrindo login, dashboard e operação em modo offline.",
+      "Fluxo em feature branches com commits semânticos e revisão via Pull Requests."
+    ],
+    "knownLimitations": [
+      "Ainda não possui testes automatizados de concorrência para movimentações simultâneas do mesmo item de estoque.",
+      "A sincronização offline ainda usa fila simples; resolução de conflitos entre múltiplos dispositivos editando o mesmo registro simultaneamente ainda será implementada.",
+      "O módulo completo de movimentações e relatórios ainda está nas próximas etapas do backlog."
+    ],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "PostgreSQL",
+      "Redis",
+      "React",
+      "TypeScript",
+      "Dexie.js",
+      "Docker",
+      "Playwright"
+    ]
+  },
+  {
+    "slug": "previo-app",
+    "name": "Prévio — Planejamento Financeiro Mobile",
+    "visibility": "Repositório privado",
+    "status": "Fase inicial (estrutura e CI configurados)",
+    "problem": "Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.",
+    "approach": [
+      "Aplicativo Flutter organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod.",
+      "Persistência local offline-first em SQLite usando Drift, com valores financeiros modelados em centavos inteiros para evitar erros de ponto flutuante.",
+      "Backend no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária."
+    ],
+    "validation": [
+      "Pipeline de CI no GitHub Actions configurado para rodar formatação (dart format), análise estática (dart analyze) e testes (flutter test) em Pull Requests.",
+      "Escopo dividido em issues técnicas menores com dependências mapeadas antes de codar as telas."
+    ],
+    "knownLimitations": [
+      "Projeto em estágio inicial: a estrutura do repositório, governança e CI estão prontos, mas as telas, o schema local no Drift e o motor de cálculo ainda serão implementados nas próximas issues.",
+      "Ainda não há sincronização offline-para-nuvem nem exportação JSON/CSV implementadas."
+    ],
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Drift (SQLite)",
+      "Supabase",
+      "PostgreSQL",
+      "GitHub Actions"
+    ]
+  }
+]

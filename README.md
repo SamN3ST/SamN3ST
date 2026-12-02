@@ -1,30 +1,126 @@
-# Portfólio de Engenharia & Devlog Técnico
+<!-- ARQUIVO GERADO AUTOMATICAMENTE POR scripts/generate-readme.mjs -->
+<!-- Edite data/profile.json, data/projects.json ou data/updates.json e rode: node scripts/generate-readme.mjs -->
 
-Vitrine pública para recrutadores técnicos, Tech Leads e engenheiros de software, combinando **Raio-X Arquitetural de Projetos** (como o **CECI — Offline-First SaaS PWA**) com um **Devlog Técnico Automatizado** de entregas reais.
+## Samuel Ernest
 
-## Destaques da Aplicação
-- **Identidade Technical Blueprint & Editorial:** Visual de alta precisão inspirado em documentações modernas de engenharia, com suporte completo a **Dark Mode** e **Light Mode**.
-- **Raio-X de Arquitetura em Camadas:** Visualização clara das camadas reais de cada sistema (Edge/PWA, API Backend, Persistência, Filas e Infraestrutura) e decisões de engenharia com *trade-offs*.
-- **Matriz de Competências Prática:** Agrupamento técnico por domínio (Backend & Arquitetura, Frontend & Offline-First PWA, Dados & Mensageria, DevOps & Qualidade) com aplicação real comprovada.
-- **Devlog Técnico Interativo:** Feed cronológico auditável com filtro por projeto, categoria (`architecture`, `feature`, `performance`, `security`, `devops`, `testing`) e busca textual.
+**Desenvolvedor Backend PHP / Full-Stack** — Trabalho principalmente com PHP, CodeIgniter, PostgreSQL, APIs REST e otimização de consultas SQL, além de manutenção de sistemas web e versionamento com Git. Abaixo registro de forma direta o que venho construindo nos meus projetos privados, como abordo cada problema técnico e quais limitações ainda existem.
 
-## Stack Tecnológica
-- **React 18** + **TypeScript 5** + **Vite 5**
-- **Tailwind CSS 3.4** + **Lucide Icons**
-- **GitHub Actions** para deploy contínuo no **GitHub Pages**
+<p>
+  <a href="https://www.linkedin.com/in/siernest/" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-siernest-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="mailto:samuel.i.ernest@gmail.com">
+    <img src="https://img.shields.io/badge/E--mail-Contato-10B981?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail" />
+  </a>
+  <a href="https://github.com/SamN3ST" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-SamN3ST-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+</p>
 
-## Desenvolvimento Local
+---
+
+### Stack & Versionamento
+
+```ts
+const stack = {
+  experience: {
+    backend: ["PHP", "CodeIgniter", "APIs REST", "Processos em background"],
+    database: ["PostgreSQL", "SQL Tuning", "Modelagem de dados", "JasperReports"],
+    frontend: ["JavaScript", "Vue.js", "jQuery", "HTML5", "CSS3"],
+    versioningAndInfra: ["Git", "GitHub", "Docker", "Linux"],
+  },
+  currentProjects: ["Laravel", "React", "TypeScript", "Flutter", "Dart", "SQLite (Drift)", "Supabase", "GitHub Actions", "Playwright"],
+};
+```
+
+**Base prática**
+
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white) ![CodeIgniter](https://img.shields.io/badge/CodeIgniter-EF4223?style=for-the-badge&logo=codeigniter&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black) ![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white) ![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
+**Versionamento & ambiente**
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+
+**Em uso nos projetos atuais**
+
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+
+---
+
+### O que estou construindo (projetos privados)
+
+Os repositórios abaixo são privados, mas registro aqui o problema que cada um resolve, como está sendo construído, como é testado e quais limitações ainda existem.
+
+#### CECI — Controle de Inventário e Eventos
+_Repositório privado · Em desenvolvimento (Etapa 1 do MVP concluída)_
+
+**Problema:** Operações de estoque e eventos em campo falham quando a internet oscila, perdendo registros ou travando o uso em sistemas web comuns.
+
+**Como está sendo construído:**
+- API em Laravel com autenticação Sanctum, validação de entrada e regras de negócio separadas da camada HTTP.
+- PostgreSQL para persistência relacional (com migrations) e Redis para processamento assíncrono em fila.
+- Frontend React PWA com Service Worker e armazenamento local no IndexedDB (Dexie.js) para registrar ações offline e sincronizar quando a rede volta.
+- Ambiente local padronizado em Docker Compose com proxy reverso Nginx em HTTPS.
+
+**Validação e testes:**
+- Testes automatizados no backend cobrindo autenticação e endpoints iniciais.
+- Testes E2E com Playwright cobrindo login, dashboard e operação em modo offline.
+- Fluxo em feature branches com commits semânticos e revisão via Pull Requests.
+
+**Limitações conhecidas:**
+- Ainda não possui testes automatizados de concorrência para movimentações simultâneas do mesmo item de estoque.
+- A sincronização offline ainda usa fila simples; resolução de conflitos entre múltiplos dispositivos editando o mesmo registro simultaneamente ainda será implementada.
+- O módulo completo de movimentações e relatórios ainda está nas próximas etapas do backlog.
+
+**Stack:** `PHP` `Laravel` `PostgreSQL` `Redis` `React` `TypeScript` `Dexie.js` `Docker` `Playwright`
+
+---
+
+#### Prévio — Planejamento Financeiro Mobile
+_Repositório privado · Fase inicial (estrutura e CI configurados)_
+
+**Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.
+
+**Como está sendo construído:**
+- Aplicativo Flutter organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod.
+- Persistência local offline-first em SQLite usando Drift, com valores financeiros modelados em centavos inteiros para evitar erros de ponto flutuante.
+- Backend no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária.
+
+**Validação e testes:**
+- Pipeline de CI no GitHub Actions configurado para rodar formatação (dart format), análise estática (dart analyze) e testes (flutter test) em Pull Requests.
+- Escopo dividido em issues técnicas menores com dependências mapeadas antes de codar as telas.
+
+**Limitações conhecidas:**
+- Projeto em estágio inicial: a estrutura do repositório, governança e CI estão prontos, mas as telas, o schema local no Drift e o motor de cálculo ainda serão implementados nas próximas issues.
+- Ainda não há sincronização offline-para-nuvem nem exportação JSON/CSV implementadas.
+
+**Stack:** `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase` `PostgreSQL` `GitHub Actions`
+
+---
+
+### Atualizações recentes
+
+- **2026-12-02 — Prévio:** Configuração inicial do repositório, pipeline CI e quebra do backlog inicial em issues técnicas.
+  - _Como:_ Workflow no GitHub Actions validando dart format, dart analyze e flutter test em Pull Requests; definição das primeiras fases cobrindo setup Flutter, persistência local com Drift e regras de acesso RLS no Supabase.
+  - _Stack:_ `Flutter` `Dart` `Drift (SQLite)` `Supabase` `GitHub Actions`
+- **2026-11-27 — CECI:** Conclusão da base inicial do MVP com ambiente Docker HTTPS, API Laravel e validação E2E em modo offline.
+  - _Como:_ Containers Docker Compose com Nginx HTTPS, PHP-FPM, PostgreSQL e Redis; API com Sanctum validada por testes backend e suíte Playwright verificando login, navegação e comportamento sem conexão.
+  - _Stack:_ `Laravel` `PHP` `PostgreSQL` `Redis` `React` `Dexie.js` `Docker` `Playwright`
+- **2026-11-26 — CECI:** Armazenamento local e fila de sincronização offline no frontend PWA.
+  - _Como:_ Modelagem do banco local no navegador com Dexie.js (IndexedDB) para guardar alterações feitas sem rede e enviar ao backend após reconexão.
+  - _Stack:_ `React` `TypeScript` `Dexie.js` `IndexedDB` `Service Worker`
+- **2026-11-24 — CECI:** Estrutura inicial da API Laravel, banco PostgreSQL e ambiente local com TLS.
+  - _Como:_ Migrations iniciais no PostgreSQL, configuração de filas com Redis e proxy Nginx HTTPS no Docker Compose para permitir testes reais de Service Worker localmente.
+  - _Stack:_ `Laravel` `PHP` `PostgreSQL` `Redis` `Docker` `Nginx`
+
+<details>
+<summary>Como atualizar este README</summary>
+
+Edite os arquivos em `data/` e execute:
 
 ```bash
-# Instalar dependências
-npm install
-
-# Iniciar servidor de desenvolvimento
-npm run dev
-
-# Executar checagem estrita de tipos
-npm run typecheck
-
-# Gerar build de produção
-npm run build
+node scripts/generate-readme.mjs
+node scripts/generate-readme.mjs --check
 ```
+
+</details>

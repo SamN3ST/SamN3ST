@@ -1,0 +1,25 @@
+name: Validate Auto-README
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check script syntax
+        run: node --check scripts/generate-readme.mjs
+
+      - name: Verify README is in sync with data/*.json
+        run: node scripts/generate-readme.mjs --check

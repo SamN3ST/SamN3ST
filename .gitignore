@@ -1,36 +1,26 @@
-# Dependencies
-node_modules/
-.pnp
-.pnp.js
-
-# Build outputs
-dist/
-dist-ssr/
-build/
-*.local
-*.tsbuildinfo
-
-# Logs
-logs
+# Logs & OS
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+.DS_Store
+Thumbs.db
 
-# Editor directories and files
+# Editor
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+.idea/
+*.swp
+*.swo
 
-# Environment variables
+# Environment
 .env
 .env.*
 !.env.example
+
+# Local AI / Agent configuration
+AGENTS.md
+.agents/
+.agent/
+CLAUDE.md
+.claude/
+.cursor/
+.gemini/
+.windsurf/

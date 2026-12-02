@@ -1,0 +1,58 @@
+{
+  "name": "Samuel Ernest",
+  "role": "Desenvolvedor Backend PHP / Full-Stack",
+  "bio": "Trabalho principalmente com PHP, CodeIgniter, PostgreSQL, APIs REST e otimização de consultas SQL, além de manutenção de sistemas web e versionamento com Git. Abaixo registro de forma direta o que venho construindo nos meus projetos privados, como abordo cada problema técnico e quais limitações ainda existem.",
+  "links": {
+    "linkedinUrl": "https://www.linkedin.com/in/siernest/",
+    "linkedinHandle": "siernest",
+    "githubUrl": "https://github.com/SamN3ST",
+    "githubHandle": "SamN3ST",
+    "email": "samuel.i.ernest@gmail.com"
+  },
+  "stack": {
+    "experience": {
+      "backend": ["PHP", "CodeIgniter", "APIs REST", "Processos em background"],
+      "database": ["PostgreSQL", "SQL Tuning", "Modelagem de dados", "JasperReports"],
+      "frontend": ["JavaScript", "Vue.js", "jQuery", "HTML5", "CSS3"],
+      "versioningAndInfra": ["Git", "GitHub", "Docker", "Linux"]
+    },
+    "currentProjects": [
+      "Laravel",
+      "React",
+      "TypeScript",
+      "Flutter",
+      "Dart",
+      "SQLite (Drift)",
+      "Supabase",
+      "GitHub Actions",
+      "Playwright"
+    ]
+  },
+  "badges": {
+    "experience": [
+      { "label": "PHP", "color": "777BB4", "logo": "php", "logoColor": "white" },
+      { "label": "CodeIgniter", "color": "EF4223", "logo": "codeigniter", "logoColor": "white" },
+      { "label": "PostgreSQL", "color": "316192", "logo": "postgresql", "logoColor": "white" },
+      { "label": "JavaScript", "color": "F7DF1E", "logo": "javascript", "logoColor": "black" },
+      { "label": "Vue.js", "color": "4FC08D", "logo": "vuedotjs", "logoColor": "white" },
+      { "label": "jQuery", "color": "0769AD", "logo": "jquery", "logoColor": "white" },
+      { "label": "HTML5", "color": "E34F26", "logo": "html5", "logoColor": "white" },
+      { "label": "CSS3", "color": "1572B6", "logo": "css3", "logoColor": "white" }
+    ],
+    "versioningAndInfra": [
+      { "label": "Git", "color": "F05032", "logo": "git", "logoColor": "white" },
+      { "label": "GitHub", "color": "181717", "logo": "github", "logoColor": "white" },
+      { "label": "Docker", "color": "2496ED", "logo": "docker", "logoColor": "white" },
+      { "label": "Linux", "color": "FCC624", "logo": "linux", "logoColor": "black" }
+    ],
+    "currentProjects": [
+      { "label": "Laravel", "color": "FF2D20", "logo": "laravel", "logoColor": "white" },
+      { "label": "React", "color": "20232A", "logo": "react", "logoColor": "61DAFB" },
+      { "label": "TypeScript", "color": "3178C6", "logo": "typescript", "logoColor": "white" },
+      { "label": "Flutter", "color": "02569B", "logo": "flutter", "logoColor": "white" },
+      { "label": "SQLite", "color": "003B57", "logo": "sqlite", "logoColor": "white" },
+      { "label": "Supabase", "color": "3ECF8E", "logo": "supabase", "logoColor": "white" },
+      { "label": "GitHub Actions", "color": "2088FF", "logo": "githubactions", "logoColor": "white" }
+    ]
+  }
+}
