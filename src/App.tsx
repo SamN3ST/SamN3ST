@@ -6,10 +6,12 @@ import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { StackMatrixSection } from './components/StackMatrixSection';
 import rawDevlog from './data/devlog.json';
+import rawProfile from './data/profile.json';
 import rawProjects from './data/projects.json';
 import { useTheme } from './hooks/useTheme';
-import type { DevlogEntry, Project } from './types/portfolio';
+import type { DevlogEntry, Profile, Project } from './types/portfolio';
 
+const profile = rawProfile as Profile;
 const projects = rawProjects as Project[];
 const devlogEntries = rawDevlog as DevlogEntry[];
 
@@ -17,12 +19,12 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
   const [selectedProjectSlug, setSelectedProjectSlug] = useState<string>('all');
 
-  const primaryProject = projects[0];
   const latestDevlogEntry = devlogEntries[0];
 
   return (
-    <div className="min-h-screen blueprint-grid bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
       <Navbar
+        profile={profile}
         theme={theme}
         onToggleTheme={toggleTheme}
         totalDevlogEntries={devlogEntries.length}
@@ -30,13 +32,12 @@ export function App() {
 
       <main>
         <HeroSection
-          featuredProject={primaryProject}
+          profile={profile}
           latestEntry={latestDevlogEntry}
           totalProjects={projects.length}
-          totalDevlogEntries={devlogEntries.length}
         />
 
-        <StackMatrixSection />
+        <StackMatrixSection skillGroups={profile.skillGroups} />
 
         <FeaturedProjectsSection
           projects={projects}
@@ -52,7 +53,7 @@ export function App() {
         />
       </main>
 
-      <ContactFooter />
+      <ContactFooter profile={profile} />
     </div>
   );
 }

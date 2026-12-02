@@ -1,0 +1,138 @@
+{
+  "name": "Samuel Ernest",
+  "shortName": "Samuel",
+  "role": "Desenvolvedor Full-Stack",
+  "greeting": "Olá, eu sou o Samuel Ernest",
+  "headline": "Desenvolvedor Full-Stack construindo aplicações web e mobile confiáveis de ponta a ponta.",
+  "bio": "Trabalho com PHP (Laravel), TypeScript (React), Dart (Flutter) e bancos de dados relacionais — cuidando desde a modelagem e APIs até a interface, testes automatizados, CI/CD e versionamento disciplinado.",
+  "availability": "Aberto a conversas sobre oportunidades e projetos",
+  "links": {
+    "portfolioUrl": "https://samn3st.github.io/portifolio/",
+    "githubUrl": "https://github.com/SamN3ST",
+    "githubHandle": "SamN3ST",
+    "linkedinUrl": "https://www.linkedin.com/in/siernest/",
+    "linkedinHandle": "siernest",
+    "email": "samuel.i.ernest@gmail.com"
+  },
+  "codeProfile": {
+    "role": "Desenvolvedor Full-Stack",
+    "languages": ["PHP", "TypeScript", "JavaScript", "Dart", "SQL", "HTML5", "CSS3"],
+    "stack": [
+      "Laravel 12",
+      "React 18",
+      "Flutter",
+      "Riverpod",
+      "Tailwind CSS",
+      "Vite",
+      "Dexie.js",
+      "Drift (SQLite)"
+    ],
+    "databases": ["PostgreSQL 18 (UUID v7)", "Supabase (Auth/RLS)", "Redis 7", "SQLite"],
+    "testing": ["Pest / PHPUnit", "Playwright E2E", "Flutter Test", "Dart Analyze", "TS Strict"],
+    "cicdAndInfra": ["GitHub Actions", "Docker Compose", "Nginx HTTPS/TLS", "GitHub Pages"],
+    "versioning": ["Git", "GitHub Flow", "Conventional Commits", "Draft PRs", "Code Review"],
+    "focus": "Aplicações web e mobile offline-first com código limpo, testes e entrega contínua"
+  },
+  "skillGroups": [
+    {
+      "id": "languages",
+      "title": "Linguagens",
+      "subtitle": "Base sólida entre backend, frontend web, mobile e dados",
+      "items": ["PHP 8.4", "TypeScript 5", "JavaScript (ES6+)", "Dart", "SQL", "HTML5", "CSS3"]
+    },
+    {
+      "id": "web-mobile",
+      "title": "Stack Web & Mobile",
+      "subtitle": "Interfaces responsivas, estado reativo e experiência offline-first",
+      "items": [
+        "Laravel 12",
+        "React 18",
+        "Flutter",
+        "Riverpod",
+        "Tailwind CSS",
+        "Vite 5",
+        "PWA / Service Workers",
+        "Dexie.js (IndexedDB)",
+        "Drift (SQLite)"
+      ]
+    },
+    {
+      "id": "data-backend",
+      "title": "Backend, APIs & Dados",
+      "subtitle": "Modelagem relacional, segurança de acesso e filas assíncronas",
+      "items": [
+        "APIs RESTful",
+        "Laravel Sanctum",
+        "PostgreSQL 18 (UUID v7)",
+        "Supabase (Auth, MFA TOTP & RLS)",
+        "Redis 7 + Horizon",
+        "SQLite",
+        "SOLID & Early Return"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testes & Qualidade",
+      "subtitle": "Validação automatizada de domínio, interface e contratos",
+      "items": [
+        "Pest / PHPUnit",
+        "Playwright E2E",
+        "Flutter Test",
+        "Dart Analyze & Format",
+        "TypeScript Strict",
+        "Clean Code & DRY"
+      ]
+    },
+    {
+      "id": "cicd-versioning",
+      "title": "CI/CD, Infra & Versionamento",
+      "subtitle": "Automação de entrega, ambientes reprodutíveis e governança Git",
+      "items": [
+        "Git & GitHub",
+        "Conventional Commits",
+        "Feature Branches & Draft PRs",
+        "Code Review & Branch Protection",
+        "GitHub Actions",
+        "Docker Compose",
+        "Nginx HTTPS/TLS",
+        "GitHub Pages"
+      ]
+    }
+  ],
+  "readmeBadges": {
+    "languages": [
+      { "label": "PHP", "color": "777BB4", "logo": "php", "logoColor": "white" },
+      { "label": "TypeScript", "color": "3178C6", "logo": "typescript", "logoColor": "white" },
+      { "label": "JavaScript", "color": "F7DF1E", "logo": "javascript", "logoColor": "black" },
+      { "label": "Dart", "color": "0175C2", "logo": "dart", "logoColor": "white" },
+      { "label": "SQL", "color": "336791", "logo": "postgresql", "logoColor": "white" },
+      { "label": "HTML5", "color": "E34F26", "logo": "html5", "logoColor": "white" },
+      { "label": "CSS3", "color": "1572B6", "logo": "css3", "logoColor": "white" }
+    ],
+    "frameworks": [
+      { "label": "Laravel 12", "color": "FF2D20", "logo": "laravel", "logoColor": "white" },
+      { "label": "React 18", "color": "20232A", "logo": "react", "logoColor": "61DAFB" },
+      { "label": "Flutter", "color": "02569B", "logo": "flutter", "logoColor": "white" },
+      { "label": "Tailwind CSS", "color": "06B6D4", "logo": "tailwindcss", "logoColor": "white" },
+      { "label": "Vite", "color": "646CFF", "logo": "vite", "logoColor": "white" }
+    ],
+    "databases": [
+      { "label": "PostgreSQL 18", "color": "316192", "logo": "postgresql", "logoColor": "white" },
+      { "label": "Supabase", "color": "3ECF8E", "logo": "supabase", "logoColor": "white" },
+      { "label": "Redis", "color": "DC382D", "logo": "redis", "logoColor": "white" },
+      { "label": "SQLite", "color": "003B57", "logo": "sqlite", "logoColor": "white" }
+    ],
+    "testing": [
+      { "label": "Playwright E2E", "color": "2EAD33", "logo": "playwright", "logoColor": "white" },
+      { "label": "Pest / PHPUnit", "color": "F28D1A", "logo": "php", "logoColor": "white" },
+      { "label": "Flutter Test", "color": "02569B", "logo": "flutter", "logoColor": "white" }
+    ],
+    "cicdAndVersioning": [
+      { "label": "Git", "color": "F05032", "logo": "git", "logoColor": "white" },
+      { "label": "GitHub Actions", "color": "2088FF", "logo": "githubactions", "logoColor": "white" },
+      { "label": "Docker", "color": "2496ED", "logo": "docker", "logoColor": "white" },
+      { "label": "Nginx", "color": "009639", "logo": "nginx", "logoColor": "white" },
+      { "label": "Conventional Commits", "color": "FE5196", "logo": "conventionalcommits", "logoColor": "white" }
+    ]
+  }
+}

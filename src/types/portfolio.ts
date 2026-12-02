@@ -8,6 +8,58 @@ export type DevlogCategory =
   | 'devops'
   | 'testing';
 
+export interface ProfileLinks {
+  portfolioUrl: string;
+  githubUrl: string;
+  githubHandle: string;
+  linkedinUrl: string;
+  linkedinHandle: string;
+  email: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: string[];
+}
+
+export interface ProfileBadge {
+  label: string;
+  color: string;
+  logo: string;
+  logoColor?: string;
+}
+
+export interface Profile {
+  name: string;
+  shortName: string;
+  role: string;
+  greeting: string;
+  headline: string;
+  bio: string;
+  availability: string;
+  links: ProfileLinks;
+  codeProfile: {
+    role: string;
+    languages: string[];
+    stack: string[];
+    databases: string[];
+    testing: string[];
+    cicdAndInfra: string[];
+    versioning: string[];
+    focus: string;
+  };
+  skillGroups: SkillGroup[];
+  readmeBadges: {
+    languages: ProfileBadge[];
+    frameworks: ProfileBadge[];
+    databases: ProfileBadge[];
+    testing: ProfileBadge[];
+    cicdAndVersioning: ProfileBadge[];
+  };
+}
+
 export interface ArchitectureLayer {
   layer: string;
   tech: string;
