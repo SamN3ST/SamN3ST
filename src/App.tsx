@@ -37,7 +37,10 @@ export function App() {
           totalProjects={projects.length}
         />
 
-        <StackMatrixSection skillGroups={profile.skillGroups} />
+        <StackMatrixSection
+          experienceSkills={profile.experienceSkills}
+          currentProjectsStack={profile.currentProjectsStack}
+        />
 
         <FeaturedProjectsSection
           projects={projects}

@@ -16,14 +16,12 @@ export function ContactFooter({ profile }: ContactFooterProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/90 p-7 sm:p-9">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-2.5">
+            <div className="lg:col-span-7 space-y-2">
               <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
-                Vamos conversar?
+                Contato
               </h2>
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-                Se quiser saber mais sobre minha experiência, ver algum projeto em detalhe ou falar
-                sobre uma oportunidade como <strong>{profile.role}</strong>, fique à vontade para
-                chamar.
+                Canais diretos para contato profissional ou dúvidas sobre os projetos.
               </p>
             </div>
 
@@ -65,9 +63,7 @@ export function ContactFooter({ profile }: ContactFooterProps) {
           <span>
             {profile.name} — {profile.role}
           </span>
-          <span className="font-mono">
-            Publicado via GitHub Actions • README sincronizado automaticamente
-          </span>
+          <span className="font-mono">GitHub Pages • GitHub Actions</span>
         </div>
       </div>
     </footer>

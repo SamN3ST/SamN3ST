@@ -20,7 +20,6 @@ export interface ProfileLinks {
 export interface SkillGroup {
   id: string;
   title: string;
-  subtitle: string;
   items: string[];
 }
 
@@ -31,32 +30,36 @@ export interface ProfileBadge {
   logoColor?: string;
 }
 
+export interface CodeProfile {
+  role: string;
+  experience: {
+    backend: string[];
+    database: string[];
+    frontend: string[];
+    versioningAndInfra: string[];
+  };
+  currentProjects: string[];
+}
+
 export interface Profile {
   name: string;
   shortName: string;
   role: string;
   greeting: string;
-  headline: string;
   bio: string;
   availability: string;
   links: ProfileLinks;
-  codeProfile: {
-    role: string;
-    languages: string[];
-    stack: string[];
-    databases: string[];
-    testing: string[];
-    cicdAndInfra: string[];
-    versioning: string[];
-    focus: string;
+  codeProfile: CodeProfile;
+  experienceSkills: SkillGroup[];
+  currentProjectsStack: {
+    title: string;
+    subtitle: string;
+    items: string[];
   };
-  skillGroups: SkillGroup[];
   readmeBadges: {
-    languages: ProfileBadge[];
-    frameworks: ProfileBadge[];
-    databases: ProfileBadge[];
-    testing: ProfileBadge[];
-    cicdAndVersioning: ProfileBadge[];
+    experience: ProfileBadge[];
+    versioningAndInfra: ProfileBadge[];
+    currentProjects: ProfileBadge[];
   };
 }
 

@@ -61,11 +61,10 @@ export function FeaturedProjectsSection({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
-            Projetos em Destaque
+            Projetos Atuais
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            Resumo direto do que cada projeto resolve, tecnologias usadas e — para quem quiser
-            aprofundar — o detalhamento da arquitetura em camadas.
+            Projetos pessoais em andamento, com foco em prática técnica e organização de código.
           </p>
         </div>
 

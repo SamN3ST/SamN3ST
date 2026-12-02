@@ -1,134 +1,133 @@
 [
   {
     "slug": "ceci",
-    "name": "CECI — Gestão de Inventário & Eventos (Offline-First PWA)",
-    "tagline": "Aplicação web instalável que continua funcionando normalmente mesmo quando a internet cai em feiras e eventos.",
+    "name": "CECI",
+    "tagline": "Projeto pessoal de controle de inventário e eventos com funcionamento offline (PWA).",
     "status": "active-development",
-    "problem": "Equipes de eventos e estoque em campo perdem lançamentos ou ficam travadas quando o Wi-Fi ou a rede móvel oscila em sistemas web tradicionais.",
-    "solution": "Monorepo Docker Compose com API em Laravel 12 (PHP 8.4), banco PostgreSQL 18 com UUID v7, filas Redis/Horizon e frontend React 18 PWA com cache de Service Worker e persistência local via Dexie.js (IndexedDB).",
+    "problem": "Sistemas web comuns param de responder ou perdem registros quando a conexão oscila durante eventos.",
+    "solution": "API em Laravel com PostgreSQL e filas em Redis, junto de um frontend React PWA que armazena dados localmente no IndexedDB (Dexie.js) para sincronizar depois.",
     "stack": [
-      "PHP 8.4",
-      "Laravel 12",
-      "React 18",
+      "PHP",
+      "Laravel",
+      "React",
       "TypeScript",
-      "PostgreSQL 18 (UUID v7)",
-      "Dexie.js (IndexedDB)",
-      "Redis + Horizon",
-      "Tailwind CSS",
-      "Docker + Nginx HTTPS",
-      "Playwright E2E"
+      "PostgreSQL",
+      "Redis",
+      "Dexie.js",
+      "Docker",
+      "Playwright"
     ],
     "architecture": [
       {
-        "layer": "Frontend & Modo Offline (PWA)",
-        "tech": "React 18 + Service Worker (109 assets) + Dexie.js",
-        "responsibility": "Mantém a interface utilizável sem conexão, salva ações localmente no IndexedDB e sincroniza quando a rede volta."
+        "layer": "Frontend PWA",
+        "tech": "React + Service Worker + Dexie.js",
+        "responsibility": "Mantém o uso básico offline, guarda operações no IndexedDB e sincroniza ao reconectar."
       },
       {
-        "layer": "API Backend & Domínio",
-        "tech": "Laravel 12 API-Only + Sanctum + Actions/Services/DTOs",
-        "responsibility": "Autenticação, validação rigorosa e regras de negócio isoladas seguindo SOLID e Early Return, cobertas por testes automatizados."
+        "layer": "API Backend",
+        "tech": "Laravel + Sanctum",
+        "responsibility": "Autenticação, validação de entrada e regras de negócio separadas em serviços."
       },
       {
-        "layer": "Banco de Dados & Filas",
-        "tech": "PostgreSQL 18 (UUID v7) + Redis 7 + Horizon",
-        "responsibility": "Chaves ordenáveis no tempo para evitar fragmentação de índices e processamento assíncrono fora das requisições HTTP."
+        "layer": "Dados & Filas",
+        "tech": "PostgreSQL + Redis",
+        "responsibility": "Persistência relacional e processamento assíncrono de tarefas em background."
       },
       {
-        "layer": "Infraestrutura & Testes E2E",
-        "tech": "Docker Compose + Nginx HTTPS + Playwright",
-        "responsibility": "Ambiente local HTTPS paritário com produção e testes ponta a ponta validando login, dashboard, tema e operação offline."
+        "layer": "Ambiente & Testes",
+        "tech": "Docker Compose + Nginx + Playwright",
+        "responsibility": "Ambiente local em containers com HTTPS e testes automatizados para fluxos principais."
       }
     ],
     "highlights": [
-      "Etapa 1 do MVP concluída e validada com testes backend (8 testes passando) e E2E Playwright cobrindo modo offline.",
-      "Service Worker com 109 assets em precache e persistência local em IndexedDB para uso em tablets e celulares.",
-      "Infraestrutura Docker completa com Nginx HTTPS local, PHP 8.4-FPM Alpine, PostgreSQL 18 e Redis/Horizon."
+      "Base inicial do MVP concluída com autenticação, dashboard e testes backend e E2E.",
+      "Cache offline de assets via Service Worker e armazenamento local com IndexedDB.",
+      "Ambiente containerizado com Docker Compose, Nginx HTTPS, PostgreSQL e Redis."
     ],
     "featured": true
   },
   {
     "slug": "previo-app",
-    "name": "Prévio — Planejamento Financeiro Mobile (Offline-First)",
-    "tagline": "App Flutter de metas, sonhos e aposentadoria focado em privacidade (LGPD, sem acesso bancário) e simulação em tempo real.",
+    "name": "Prévio",
+    "tagline": "Projeto pessoal em início de desenvolvimento para planejamento financeiro mobile, sem conexão bancária.",
     "status": "active-development",
-    "problem": "Muitas pessoas evitam apps financeiros por exigir conexão com contas bancárias, além de não enxergarem de forma simples como cada gasto ou aporte afeta seus objetivos de longo prazo.",
-    "solution": "Aplicativo mobile em Flutter (Feature-First + Riverpod) com banco local Drift (SQLite), motor financeiro calculado em centavos (int) para juros compostos bidirecionais e backend Supabase com MFA TOTP e Row Level Security (RLS).",
+    "problem": "Ferramentas financeiras costumam pedir acesso a contas bancárias e complicam o acompanhamento de metas de longo prazo.",
+    "solution": "Aplicativo Flutter com banco local em SQLite (Drift), cálculos em centavos inteiros e backend no Supabase para autenticação e sincronização.",
     "stack": [
       "Flutter",
       "Dart",
       "Riverpod",
       "Drift (SQLite)",
-      "Supabase (Auth/RLS)",
+      "Supabase",
       "PostgreSQL",
-      "GitHub Actions CI",
-      "LGPD"
+      "GitHub Actions"
     ],
     "architecture": [
       {
-        "layer": "App Mobile & Estado Reativo",
-        "tech": "Flutter Feature-First + Riverpod",
-        "responsibility": "Interface limpa com atualização instantânea do impacto de aportes e prazos em sonhos e aposentadoria."
+        "layer": "App Mobile",
+        "tech": "Flutter + Riverpod",
+        "responsibility": "Estrutura organizada por funcionalidade e gerenciamento de estado."
       },
       {
-        "layer": "Motor Financeiro & Persistência Local",
-        "tech": "Aritmética em centavos (int) + Drift (SQLite)",
-        "responsibility": "Cálculos determinísticos sem imprecisão de ponto flutuante e funcionamento completo mesmo offline."
+        "layer": "Persistência Local",
+        "tech": "Drift (SQLite)",
+        "responsibility": "Armazenamento local para uso offline e cálculos em valores inteiros (centavos)."
       },
       {
-        "layer": "Autenticação, Privacidade & Compartilhamento",
-        "tech": "Supabase Auth + MFA TOTP + PostgreSQL RLS",
-        "responsibility": "Login com E-mail/Google, 2FA nativo, compartilhamento controlado entre usuários, exportação JSON/CSV e exclusão de conta em 1 clique."
+        "layer": "Backend & Auth",
+        "tech": "Supabase Auth + PostgreSQL RLS",
+        "responsibility": "Autenticação e controle de acesso por usuário no banco de dados."
       },
       {
-        "layer": "Qualidade & CI",
-        "tech": "GitHub Actions (dart format, dart analyze, flutter test)",
-        "responsibility": "Pipeline automatizado rodando formatação, análise estática e testes em todos os Pull Requests."
+        "layer": "CI",
+        "tech": "GitHub Actions",
+        "responsibility": "Verificação automática de formatação, análise estática e testes em Pull Requests."
       }
     ],
     "highlights": [
-      "Repositório inicializado com governança de qualidade, regras de domínio em centavos (int) e pipeline CI no GitHub Actions.",
-      "Planejamento estruturado em fases com backlog inicial detalhado para setup Flutter, branding/assets, Drift, Supabase RLS, MFA TOTP e LGPD.",
-      "Privacidade por padrão: zero acesso bancário, bloqueio biométrico local opcional e exportação completa dos dados."
+      "Estrutura inicial do repositório e pipeline de CI configurados.",
+      "Escopo e backlog das primeiras fases definidos em issues técnicas.",
+      "Proposta sem integração bancária, com foco em uso offline e exportação dos próprios dados."
     ],
     "featured": true
   },
   {
     "slug": "portifolio",
-    "name": "Portfólio & Devlog Automático",
-    "tagline": "Vitrine pública com site no GitHub Pages e README sincronizado automaticamente a cada nova entrega nos projetos.",
+    "name": "Portfólio",
+    "tagline": "Site estático publicado no GitHub Pages com README gerado a partir de arquivos JSON.",
     "status": "production",
-    "problem": "Portfólios tradicionais ficam desatualizados rapidamente e muitas vezes exigem que recrutadores técnicos ou de RH naveguem em repositórios complexos para entender o trabalho real.",
-    "solution": "Aplicação React + TypeScript publicada via GitHub Actions no GitHub Pages, com fonte única de dados em JSON que gera automaticamente tanto o site quanto o README visual do GitHub.",
+    "problem": "Manter site e README sincronizados manualmente gera divergência de informações com o tempo.",
+    "solution": "Aplicação React + TypeScript com script em Node.js que regenera o README a partir dos mesmos arquivos de dados do site e publica via GitHub Actions.",
     "stack": [
-      "React 18",
-      "TypeScript 5",
-      "Vite 5",
+      "React",
+      "TypeScript",
+      "Vite",
       "Tailwind CSS",
+      "Node.js",
       "GitHub Actions",
       "GitHub Pages"
     ],
     "architecture": [
       {
-        "layer": "Vitrine Web Responsiva",
-        "tech": "React 18 + TypeScript Strict + Tailwind CSS",
-        "responsibility": "Leitura rápida para RH (perfil, linguagens, projetos) com detalhamento técnico sob demanda para Tech Leads."
+        "layer": "Interface",
+        "tech": "React + TypeScript + Tailwind CSS",
+        "responsibility": "Exibição direta da stack, projetos atuais e histórico de atualizações."
       },
       {
-        "layer": "Sincronização do README",
-        "tech": "Node.js (scripts/sync-readme.mjs) + JSON tipado",
-        "responsibility": "Mantém o README.md do GitHub atualizado automaticamente com badges, projetos e últimas entregas do Devlog."
+        "layer": "Geração do README",
+        "tech": "Node.js (scripts/sync-readme.mjs)",
+        "responsibility": "Gera README.md e PROFILE_README.md a partir de src/data/*.json."
       },
       {
-        "layer": "Deploy Contínuo",
+        "layer": "Deploy",
         "tech": "GitHub Actions + GitHub Pages",
-        "responsibility": "Checagem estrita de tipos, build de produção e publicação automática a cada merge na branch main."
+        "responsibility": "Checagem de tipos, build e publicação automática na branch main."
       }
     ],
     "highlights": [
-      "README visual pensado para leitura direta no GitHub, com link em destaque para o site publicado (sem precisar subir nada localmente).",
-      "Integração com o fluxo de projetos do workspace para registrar automaticamente novas entregas via Draft PR.",
-      "Suporte a modo claro/escuro, filtros no Devlog e código 100% tipado seguindo Early Return."
+      "Fonte única de dados em JSON alimentando o site e os arquivos de README.",
+      "Deploy automatizado no GitHub Pages via GitHub Actions.",
+      "Modo claro/escuro e filtro simples no histórico de atualizações."
     ],
     "repositoryUrl": "https://github.com/SamN3ST/portifolio",
     "liveUrl": "https://samn3st.github.io/portifolio/",

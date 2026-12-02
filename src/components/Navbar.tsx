@@ -38,7 +38,7 @@ export function Navbar({ profile, theme, onToggleTheme, totalDevlogEntries }: Na
             href="#stack"
             className="transition-colors hover:text-sky-600 dark:hover:text-sky-400"
           >
-            Stack &amp; Ferramentas
+            Stack
           </a>
           <a
             href="#projects"
@@ -50,7 +50,7 @@ export function Navbar({ profile, theme, onToggleTheme, totalDevlogEntries }: Na
             href="#devlog"
             className="flex items-center gap-1.5 transition-colors hover:text-sky-600 dark:hover:text-sky-400"
           >
-            <span>Entregas</span>
+            <span>Atualizações</span>
             <span className="rounded-full bg-slate-200/80 dark:bg-slate-800 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
               {totalDevlogEntries}
             </span>

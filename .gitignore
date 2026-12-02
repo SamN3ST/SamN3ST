@@ -34,3 +34,13 @@ lerna-debug.log*
 .env
 .env.*
 !.env.example
+
+# Local AI / Agent configuration
+AGENTS.md
+.agents/
+.agent/
+CLAUDE.md
+.claude/
+.cursor/
+.gemini/
+.windsurf/

@@ -1,141 +1,114 @@
 [
   {
-    "id": "2026-12-02-portfolio-redesign-auto-readme",
+    "id": "2026-12-02-portfolio-simplification",
     "date": "2026-12-02",
     "projectSlug": "portifolio",
-    "projectName": "Portfólio & Devlog",
+    "projectName": "Portfólio",
     "category": "feature",
-    "title": "Redesign para RH/Recrutadores, README auto-atualizável e sincronização automática entre projetos",
-    "summary": "Reconstrução do layout e da apresentação inicial com linguagem direta e natural, criação do script sync-readme.mjs para manter o README visual sempre atualizado no GitHub e integração automática do Devlog ao fluxo dos demais projetos.",
+    "title": "Revisão de conteúdo, separação de stacks e geração automática de README",
+    "summary": "Simplificação dos textos do portfólio separando a base de experiência profissional (PHP, CodeIgniter, PostgreSQL, Git) das tecnologias usadas nos projetos atuais, com geração automática do README.",
     "highlights": [
-      "Novo perfil estruturado em src/data/profile.json reunindo linguagens, stack web/mobile, testes, CI/CD e versionamento em fonte única de verdade.",
-      "Gerador automático scripts/sync-readme.mjs criando README visual com badges, bloco de perfil em código, tabela de projetos e últimas entregas.",
-      "Redesign do Hero, projetos com arquitetura expansível sob demanda (amigável para RH e completo para Tech Leads) e inclusão do projeto Prévio no catálogo."
+      "Separação clara entre stack de experiência prática, versionamento e tecnologias em uso nos projetos pessoais.",
+      "Script scripts/sync-readme.mjs gerando README.md e PROFILE_README.md a partir de src/data/*.json.",
+      "Remoção de configurações locais de ferramentas do versionamento Git."
     ],
     "stack": [
-      "React 18",
-      "TypeScript 5",
+      "React",
+      "TypeScript",
       "Tailwind CSS",
       "Node.js",
-      "GitHub Actions",
-      "GitHub Pages"
+      "GitHub Actions"
     ],
-    "commitRef": "feat(portfolio): redesign UX for recruiters and add automated README sync",
-    "metrics": [
-      "README sincronizado via script",
-      "GitHub Pages pronto em 1 clique",
-      "100% Early Return em src/ e scripts/"
-    ]
+    "commitRef": "refactor(portfolio): simplify copy and separate core vs current stack"
   },
   {
-    "id": "2026-12-02-previo-bootstrap-ci-backlog",
+    "id": "2026-12-02-previo-bootstrap",
     "date": "2026-12-02",
     "projectSlug": "previo-app",
-    "projectName": "Prévio (Flutter)",
+    "projectName": "Prévio",
     "category": "architecture",
-    "title": "Bootstrap do Prévio (Flutter Feature-First + Drift + Supabase) com CI e backlog inicial",
-    "summary": "Inicialização do aplicativo mobile de planejamento financeiro com foco em privacidade (LGPD, sem acesso bancário), regras de cálculo em centavos (int), pipeline CI no GitHub Actions e refinamento das Fases 1 e 2 em issues técnicas.",
+    "title": "Setup inicial do repositório e pipeline CI",
+    "summary": "Criação da estrutura base do projeto Prévio em Flutter, configuração de CI no GitHub Actions e organização do backlog inicial em issues.",
     "highlights": [
-      "Definição da arquitetura Feature-First + Riverpod com persistência local Offline-First em Drift (SQLite) e backend Supabase com Row Level Security estrito.",
-      "Configuração do pipeline GitHub Actions validando dart format, dart analyze e flutter test em todos os Pull Requests.",
-      "Quebra das Fases 1 (Setup Flutter, Branding/Assets, Drift/Supabase) e 2 (Auth, MFA TOTP, Biometria e LGPD) em 8 issues atômicas com dependências mapeadas."
+      "Definição da arquitetura inicial com Flutter, Riverpod, Drift (SQLite) e Supabase.",
+      "Workflow do GitHub Actions para formatação, análise estática e testes.",
+      "Quebra das primeiras fases do projeto em issues menores."
     ],
     "stack": [
       "Flutter",
       "Dart",
-      "Riverpod",
       "Drift (SQLite)",
       "Supabase",
       "GitHub Actions"
     ],
-    "commitRef": "chore: bootstrap previo-app repository, CI and agent governance",
-    "metrics": [
-      "CI format + analyze + test configurado",
-      "8 issues técnicas refinadas (Fases 1 e 2)"
-    ]
+    "commitRef": "chore: bootstrap previo-app repository and CI"
   },
   {
-    "id": "2026-11-27-ceci-stage-1-mvp-foundation-e2e",
+    "id": "2026-11-27-ceci-stage-1-mvp",
     "date": "2026-11-27",
     "projectSlug": "ceci",
-    "projectName": "CECI SaaS PWA",
+    "projectName": "CECI",
     "category": "architecture",
-    "title": "Conclusão da Etapa 1 do MVP: Docker HTTPS, Laravel 12 API-Only, PWA Offline-First e Playwright E2E",
-    "summary": "Entrega completa e validada da Etapa 1 do MVP do CECI, unindo infraestrutura Docker HTTPS com PHP 8.4 e PostgreSQL 18 (UUID v7), backend Laravel 12 com Early Return, frontend React 18 PWA com 109 assets em precache e testes E2E Playwright.",
+    "title": "Etapa 1 do MVP: Docker HTTPS, API Laravel e PWA offline",
+    "summary": "Fechamento da base inicial do CECI com ambiente Docker HTTPS, API Laravel com PostgreSQL, frontend React PWA com armazenamento local e testes automatizados.",
     "highlights": [
-      "Monorepo Docker Compose com proxy Nginx HTTPS local, PHP 8.4-FPM Alpine, PostgreSQL 18 com UUID v7 nativo e Redis 7 + Laravel Horizon.",
-      "Backend Laravel 12 API-Only com autenticação Sanctum, camadas Actions/Services/DTOs e 8 testes automatizados passando.",
-      "Frontend React 18 PWA com Service Worker (109 assets cacheados) e banco local IndexedDB via Dexie.js.",
-      "Suíte Playwright E2E cobrindo Login, Dashboard, alternância Light/Dark e operação em Modo Offline."
+      "Docker Compose com Nginx HTTPS local, PHP-FPM, PostgreSQL e Redis.",
+      "API Laravel com autenticação Sanctum e testes automatizados.",
+      "Frontend React PWA com Service Worker, Dexie.js (IndexedDB) e testes Playwright cobrindo uso offline."
     ],
     "stack": [
-      "Laravel 12",
-      "PHP 8.4",
-      "PostgreSQL 18 (UUID v7)",
-      "Redis + Horizon",
-      "React 18 PWA",
+      "Laravel",
+      "PHP",
+      "PostgreSQL",
+      "Redis",
+      "React",
       "Dexie.js",
-      "Docker + Nginx HTTPS",
-      "Playwright E2E"
+      "Docker",
+      "Playwright"
     ],
-    "commitRef": "feat(ceci): complete stage 1 MVP foundation and E2E suite",
-    "metrics": [
-      "8 testes backend passando",
-      "109 assets PWA cacheados",
-      "Playwright E2E Offline: PASS"
-    ]
+    "commitRef": "feat(ceci): complete stage 1 MVP foundation and E2E suite"
   },
   {
-    "id": "2026-11-26-ceci-offline-first-sync-dexie",
+    "id": "2026-11-26-ceci-offline-sync",
     "date": "2026-11-26",
     "projectSlug": "ceci",
-    "projectName": "CECI SaaS PWA",
+    "projectName": "CECI",
     "category": "feature",
-    "title": "Camada de Persistência Local IndexedDB (Dexie.js) e Fila de Sincronização Offline",
-    "summary": "Estruturação do motor cliente Offline-First no React 18 para garantir operação ininterrupta de leitura e movimentação de inventário durante quedas de conectividade.",
+    "title": "Persistência local com IndexedDB (Dexie.js) e fila offline",
+    "summary": "Implementação da camada local no frontend React para registrar movimentações offline e sincronizar quando a conexão retorna.",
     "highlights": [
-      "Schemas versionados no Dexie.js para cache local e fila transacional de mutações pendentes (outbox pattern).",
-      "Sincronização idempotente em lote com detecção automática de reconexão e backoff exponencial.",
-      "Geração client-side de identificadores UUID v7 permitindo relacionamentos offline antes da sincronização."
+      "Schemas no Dexie.js para cache local e fila de alterações pendentes.",
+      "Sincronização automática ao recuperar conexão."
     ],
     "stack": [
-      "React 18",
+      "React",
       "TypeScript",
       "Dexie.js",
       "IndexedDB",
       "Service Worker"
     ],
-    "commitRef": "feat(pwa): offline outbox queue and dexie schema",
-    "metrics": [
-      "Latência de escrita local < 5ms",
-      "Resiliente a modo avião"
-    ]
+    "commitRef": "feat(pwa): offline outbox queue and dexie schema"
   },
   {
-    "id": "2026-11-24-ceci-postgres18-uuidv7-laravel12",
+    "id": "2026-11-24-ceci-backend-setup",
     "date": "2026-11-24",
     "projectSlug": "ceci",
-    "projectName": "CECI SaaS PWA",
+    "projectName": "CECI",
     "category": "architecture",
-    "title": "Fundação Backend Laravel 12 + PostgreSQL 18 com UUID v7 e Infra HTTPS Docker",
-    "summary": "Definição da espinha dorsal do backend API-First do CECI combinando PHP 8.4, Laravel 12, PostgreSQL 18 e containers Docker com TLS local para paridade com produção.",
+    "title": "Estrutura inicial do backend Laravel, PostgreSQL e Docker",
+    "summary": "Configuração da API Laravel com PostgreSQL, Redis e containers Docker com TLS local para suportar Service Workers em desenvolvimento.",
     "highlights": [
-      "Adoção de UUID v7 como chave primária no PostgreSQL 18, evitando fragmentação de páginas B-Tree.",
-      "Configuração de Redis 7 e Laravel Horizon para processamento assíncrono de filas.",
-      "Provisionamento Docker Compose com proxy reverso Nginx HTTPS (TLS) para suporte real a Service Workers."
+      "Configuração do banco PostgreSQL e filas com Redis.",
+      "Proxy reverso Nginx com HTTPS local via Docker Compose."
     ],
     "stack": [
-      "Laravel 12",
-      "PHP 8.4",
-      "PostgreSQL 18",
-      "Redis 7",
+      "Laravel",
+      "PHP",
+      "PostgreSQL",
+      "Redis",
       "Docker",
-      "Nginx HTTPS"
+      "Nginx"
     ],
-    "commitRef": "feat(core): laravel 12 + postgres 18 uuidv7 architecture",
-    "metrics": [
-      "Zero fragmentação B-Tree (UUID v7)",
-      "Ambiente 100% containerizado HTTPS"
-    ]
+    "commitRef": "feat(core): laravel + postgres + docker setup"
   }
 ]
