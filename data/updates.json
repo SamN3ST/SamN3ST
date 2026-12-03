@@ -2,6 +2,13 @@
   {
     "date": "2026-12-03",
     "project": "Prévio",
+    "what": "Conclusão da Fase 2 em Draft PRs: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo via Supabase, bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first + exclusão em 1 clique).",
+    "how": "Fluxo de autenticação via Riverpod sincronizado no Drift com suporte a modo offline-first, enrollment e challenge TOTP (QR Code vetorial e gerenciamento AAL2), bloqueio local com local_auth e fallback de logout, exportação JSON versionada / RFC 4180 CSV direto do SQLite local e exclusão definitiva por Edge Function TypeScript validando JWT — validados com dart format, dart analyze (0 issues), suítes Flutter test e checagem de sintaxe TypeScript.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase Auth", "MFA TOTP", "Edge Functions (TypeScript)", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-03",
+    "project": "Prévio",
     "what": "Conclusão da Fase 1 em Draft PRs: identidade visual e vitrine Google Play, catálogo de temas pixel art piloto com controle de animações e fundação offline-first com Drift (SQLite) + Supabase RLS.",
     "how": "Geração e validação de 3 opções de logo e assets Play Store (1024x1024 e 1024x500), dois temas pixel art originais (4 quadros alinhados) renderizados com FilterQuality.none, schema local Drift com DAOs/providers Riverpod validado em memória, cliente Supabase via --dart-define operando offline e migration PostgreSQL com ENABLE/FORCE ROW LEVEL SECURITY — todos validados no Docker/CI com dart format, dart analyze (0 issues) e flutter test.",
     "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase", "PostgreSQL (RLS)", "GitHub Actions"]
