@@ -77,30 +77,33 @@ _Repositório privado · Em desenvolvimento (Etapa 1 do MVP concluída)_
 ---
 
 #### Prévio — Planejamento Financeiro Mobile
-_Repositório privado · Em desenvolvimento (Fase 1 — bootstrap Flutter e CI ativos)_
+_Repositório privado · Em desenvolvimento (Fase 1 entregue em Draft PRs; Fase 2 Auth e LGPD a seguir)_
 
 **Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.
 
 **Como está sendo construído:**
-- Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod e tema Material 3 (Light/Dark com figuras tabulares para leitura financeira).
-- Contratos base de persistência, segurança e sincronização com valores monetários tipados em centavos inteiros (int) para evitar erros de ponto flutuante, preparando a camada offline-first em SQLite (Drift).
-- Backend planejado no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária.
+- Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod, tema Material 3 (figuras tabulares) e sistema de temas pixel art com FilterQuality.none e desativação de animações para acessibilidade/bateria.
+- Persistência local Offline-First em SQLite usando Drift (tabelas de perfis e preferências tipadas, DAOs e convenção estrita de valores monetários em centavos inteiros int).
+- Cliente Supabase configurado exclusivamente via --dart-define (operando offline sem erros quando não configurado) e migration PostgreSQL inicial com Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) restrito a auth.uid(), sem integração bancária.
 
 **Validação e testes:**
-- Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze com strict-casts, strict-inference e strict-raw-types) e testes (flutter test) em Pull Requests.
-- Smoke tests permanentes cobrindo inicialização sob ProviderScope, tema, navegação reativa, roteamento e aritmética inteira em centavos.
+- Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze) e testes (flutter test) em todos os Draft PRs.
+- Testes unitários e de widgets permanentes cobrindo ProviderScope, carregamento de assets de marca/temas, renderização FilterQuality.none/modo estático, CRUD Drift em memória (NativeDatabase.memory()), bootstrap offline-first do Supabase e auditoria das políticas RLS da migration SQL.
 - Escopo dividido em issues técnicas menores com dependências mapeadas e entregas via feature branches e Draft Pull Requests.
 
 **Limitações conhecidas:**
-- A entrega atual cobre o bootstrap estrutural e a validação do CI (Fase 1); persistência local com Drift e o motor financeiro de juros compostos ainda serão implementados nas próximas issues.
-- Ainda não há integração com Supabase/RLS, autenticação, sincronização offline-para-nuvem, exportação JSON/CSV, monetização ou assets de marca/Play Store.
+- A entrega atual conclui a Fase 1 em Draft PRs (bootstrap, branding, temas pixel art piloto, Drift local e migration RLS inicial); autenticação (E-mail/Google), MFA TOTP, biometria e exportação/exclusão LGPD entram na Fase 2.
+- Motor financeiro de juros compostos bidirecional, sincronização incremental offline-para-nuvem, compartilhamento entre usuários e monetização ainda estão nas próximas fases do backlog.
 
-**Stack:** `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase` `PostgreSQL` `GitHub Actions`
+**Stack:** `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `GitHub Actions`
 
 ---
 
 ### Atualizações recentes
 
+- **2026-12-03 — Prévio:** Conclusão da Fase 1 em Draft PRs: identidade visual e vitrine Google Play, catálogo de temas pixel art piloto com controle de animações e fundação offline-first com Drift (SQLite) + Supabase RLS.
+  - _Como:_ Geração e validação de 3 opções de logo e assets Play Store (1024x1024 e 1024x500), dois temas pixel art originais (4 quadros alinhados) renderizados com FilterQuality.none, schema local Drift com DAOs/providers Riverpod validado em memória, cliente Supabase via --dart-define operando offline e migration PostgreSQL com ENABLE/FORCE ROW LEVEL SECURITY — todos validados no Docker/CI com dart format, dart analyze (0 issues) e flutter test.
+  - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase` `PostgreSQL (RLS)` `GitHub Actions`
 - **2026-12-02 — Prévio:** Bootstrap do aplicativo mobile Flutter com arquitetura Feature-First + Riverpod, tema Material 3 (Light/Dark com figuras tabulares), contratos base e ativação integral do pipeline de CI.
   - _Como:_ Scaffold Android/iOS em Flutter 3.44 / Dart 3.12, valores monetários tipados em centavos inteiros, análise estática estrita (strict-casts, strict-inference, strict-raw-types) e smoke tests cobrindo ProviderScope, tema, navegação e aritmética em centavos — validados no CI com dart format, dart analyze (0 issues) e flutter test (6/6 passando).
   - _Stack:_ `Flutter` `Dart` `Riverpod` `Material 3` `GitHub Actions`

@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-03",
+    "project": "Prévio",
+    "what": "Conclusão da Fase 1 em Draft PRs: identidade visual e vitrine Google Play, catálogo de temas pixel art piloto com controle de animações e fundação offline-first com Drift (SQLite) + Supabase RLS.",
+    "how": "Geração e validação de 3 opções de logo e assets Play Store (1024x1024 e 1024x500), dois temas pixel art originais (4 quadros alinhados) renderizados com FilterQuality.none, schema local Drift com DAOs/providers Riverpod validado em memória, cliente Supabase via --dart-define operando offline e migration PostgreSQL com ENABLE/FORCE ROW LEVEL SECURITY — todos validados no Docker/CI com dart format, dart analyze (0 issues) e flutter test.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase", "PostgreSQL (RLS)", "GitHub Actions"]
+  },
+  {
     "date": "2026-12-02",
     "project": "Prévio",
     "what": "Bootstrap do aplicativo mobile Flutter com arquitetura Feature-First + Riverpod, tema Material 3 (Light/Dark com figuras tabulares), contratos base e ativação integral do pipeline de CI.",
