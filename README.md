@@ -77,7 +77,7 @@ _Repositório privado · Em desenvolvimento (Etapa 1 do MVP concluída)_
 ---
 
 #### Prévio — Planejamento Financeiro Mobile
-_Repositório privado · Em desenvolvimento (Fase 1 mesclada na main; Fase 2 Auth Segura e LGPD entregue em Draft PRs)_
+_Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setup, Identidade Visual, Drift/RLS, Auth/MFA, Biometria e LGPD)_
 
 **Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.
 
@@ -88,13 +88,12 @@ _Repositório privado · Em desenvolvimento (Fase 1 mesclada na main; Fase 2 Aut
 - Camada de segurança e conta da Fase 2 com login E-mail/Senha e Google Sign-In (ID Token + nonce SHA-256), MFA TOTP nativo (QR Code, verificação AAL2 e revogação), bloqueio biométrico local opcional (local_auth) sensível ao ciclo de vida e controles LGPD de exportação JSON/CSV RFC 4180 offline-first + exclusão em 1 clique via Edge Function TypeScript.
 
 **Validação e testes:**
-- Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze) e testes (flutter test) em todos os Draft PRs.
+- Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze) e testes (flutter test) em todos os Pull Requests e na main.
 - Testes unitários e de widgets permanentes cobrindo ProviderScope, carregamento de assets de marca/temas, renderização FilterQuality.none/modo estático, CRUD Drift em memória (NativeDatabase.memory()), bootstrap offline-first do Supabase e auditoria das políticas RLS da migration SQL.
-- Cobertura automatizada da Fase 2 validando AuthController, AuthGate, fluxo TOTP AAL1/AAL2, BiometricLockGate/Controller com Drift em memória, serialização JSON/CSV RFC 4180 com remoção de arquivos temporários, serviço de exclusão remota/local e auditoria estática + sintaxe TypeScript da Edge Function delete-account.
+- Cobertura automatizada da Fase 2 validando AuthController, AuthGate integrado (sessão + MFA AAL2 + bloqueio biométrico), fluxo TOTP AAL1/AAL2, BiometricLockGate/Controller com Drift em memória, SettingsView completa, serialização JSON/CSV RFC 4180 com remoção de arquivos temporários, serviço de exclusão remota/local e auditoria estática + sintaxe TypeScript da Edge Function delete-account (58/58 testes passando na main).
 - Escopo dividido em issues técnicas menores com dependências mapeadas e entregas via feature branches e Draft Pull Requests.
 
 **Limitações conhecidas:**
-- A Fase 1 já foi mesclada na main; a Fase 2 (autenticação E-mail/Google, MFA TOTP, biometria local e exportação/exclusão LGPD) encontra-se em Draft PRs aguardando revisão e aprovação.
 - Motor financeiro de juros compostos bidirecional (sonhos e aposentadoria), sincronização incremental offline-para-nuvem, compartilhamento entre usuários, monetização e preparação de publicação nas lojas ainda estão nas próximas fases do backlog (Fases 3 a 6).
 
 **Stack:** `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `Supabase Auth + MFA TOTP` `Supabase Edge Functions` `Biometria local` `GitHub Actions`
@@ -103,6 +102,9 @@ _Repositório privado · Em desenvolvimento (Fase 1 mesclada na main; Fase 2 Aut
 
 ### Atualizações recentes
 
+- **2026-12-10 — Prévio:** Consolidação e merge integral da Fase 2 na branch main: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo (AAL1/AAL2), bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first e exclusão de conta em 1 clique).
+  - _Como:_ Integração unificada de AuthGate (sessão + MFA AAL2 + bloqueio biométrico) e SettingsView (MFA + biometria + privacidade LGPD) após revisão dos PRs, validada em Docker Flutter (dart format, dart analyze sem issues, 58/58 testes passando), checagem de sintaxe TypeScript da Edge Function delete-account e CI verde no GitHub Actions.
+  - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase Auth` `MFA TOTP` `Biometria local` `Edge Functions (TypeScript)` `GitHub Actions`
 - **2026-12-03 — Prévio:** Conclusão da Fase 2 em Draft PRs: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo via Supabase, bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first + exclusão em 1 clique).
   - _Como:_ Fluxo de autenticação via Riverpod sincronizado no Drift com suporte a modo offline-first, enrollment e challenge TOTP (QR Code vetorial e gerenciamento AAL2), bloqueio local com local_auth e fallback de logout, exportação JSON versionada / RFC 4180 CSV direto do SQLite local e exclusão definitiva por Edge Function TypeScript validando JWT — validados com dart format, dart analyze (0 issues), suítes Flutter test e checagem de sintaxe TypeScript.
   - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase Auth` `MFA TOTP` `Edge Functions (TypeScript)` `GitHub Actions`

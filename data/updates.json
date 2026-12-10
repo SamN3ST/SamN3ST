@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-10",
+    "project": "Prévio",
+    "what": "Consolidação e merge integral da Fase 2 na branch main: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo (AAL1/AAL2), bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first e exclusão de conta em 1 clique).",
+    "how": "Integração unificada de AuthGate (sessão + MFA AAL2 + bloqueio biométrico) e SettingsView (MFA + biometria + privacidade LGPD) após revisão dos PRs, validada em Docker Flutter (dart format, dart analyze sem issues, 58/58 testes passando), checagem de sintaxe TypeScript da Edge Function delete-account e CI verde no GitHub Actions.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase Auth", "MFA TOTP", "Biometria local", "Edge Functions (TypeScript)", "GitHub Actions"]
+  },
+  {
     "date": "2026-12-03",
     "project": "Prévio",
     "what": "Conclusão da Fase 2 em Draft PRs: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo via Supabase, bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first + exclusão em 1 clique).",
