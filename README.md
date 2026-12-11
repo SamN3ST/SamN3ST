@@ -82,20 +82,20 @@ _Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setu
 **Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.
 
 **Como está sendo construído:**
-- Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod, tema Material 3 (figuras tabulares) e sistema de temas pixel art exclusivamente estáticos com FilterQuality.none (sem temas animados).
-- Persistência local Offline-First em SQLite usando Drift (tabelas de perfis e preferências tipadas, DAOs e convenção estrita de valores monetários em centavos inteiros int).
-- Cliente Supabase configurado exclusivamente via --dart-define (operando offline sem erros quando não configurado) e migration PostgreSQL inicial com Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) restrito a auth.uid(), sem integração bancária.
-- Camada de segurança e conta da Fase 2 com login E-mail/Senha e Google Sign-In (ID Token + nonce SHA-256), MFA TOTP nativo (QR Code, verificação AAL2 e revogação), bloqueio biométrico local opcional (local_auth) sensível ao ciclo de vida e controles LGPD de exportação JSON/CSV RFC 4180 offline-first + exclusão em 1 clique via Edge Function TypeScript.
-- Arquitetura de domínio padronizada para controle mensal Previsto vs. Realizado por categoria, lançamentos parcelados com Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, módulo unificado de Planos (juros compostos bidirecional) e workspaces para até 2 usuários com UUID v7, autoria (created_by) e RLS.
+- Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod, tema Material 3 (figuras tabulares), navegação consolidada para os módulos definitivos (Mensal/Orçamento, Projeção, Planos e Ajustes) e temas pixel art exclusivamente estáticos com FilterQuality.none.
+- Persistência local Offline-First em SQLite usando Drift (migração segura v1 -> v2 preservando perfis/preferências e adicionando workspaces e workspace_members para até 2 usuários com chaves UUID v7, created_by e sync_status) e convenção estrita de valores monetários em centavos inteiros int.
+- Cliente Supabase configurado exclusivamente via --dart-define (operando offline sem erros quando não configurado) e migrations PostgreSQL com Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) anti-recursão via funções SECURITY DEFINER por workspace e usuário, sem integração bancária.
+- Camada de segurança e conta com login E-mail/Senha e Google Sign-In (ID Token + nonce SHA-256), MFA TOTP nativo (QR Code, verificação AAL2 e revogação), bloqueio biométrico local opcional (local_auth) e controles LGPD de exportação JSON/CSV RFC 4180 offline-first + exclusão completa em 1 clique via Edge Function TypeScript cobrindo perfis e workspaces.
 
 **Validação e testes:**
 - Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze) e testes (flutter test) em todos os Pull Requests e na main.
-- Testes unitários e de widgets permanentes cobrindo ProviderScope, carregamento de assets de marca/temas, renderização FilterQuality.none/modo estático, CRUD Drift em memória (NativeDatabase.memory()), bootstrap offline-first do Supabase e auditoria das políticas RLS da migration SQL.
-- Cobertura automatizada da Fase 2 validando AuthController, AuthGate integrado (sessão + MFA AAL2 + bloqueio biométrico), fluxo TOTP AAL1/AAL2, BiometricLockGate/Controller com Drift em memória, SettingsView completa, serialização JSON/CSV RFC 4180 com remoção de arquivos temporários, serviço de exclusão remota/local e auditoria estática + sintaxe TypeScript da Edge Function delete-account (58/58 testes passando na main).
+- Testes unitários e de widgets permanentes cobrindo ProviderScope, carregamento de assets de marca/temas estáticos, renderização FilterQuality.none, UUID v7 (RFC 9562), CRUD Drift em memória, migração real SQLite v1 -> v2 sem perda de dados, bootstrap offline-first/sync de workspaces e auditoria das migrations RLS.
+- Cobertura automatizada validando AuthController, AuthGate integrado (sessão + MFA AAL2 + bloqueio biométrico), fluxo TOTP AAL1/AAL2, BiometricLockGate/Controller, SettingsView completa, serialização JSON/CSV RFC 4180 com remoção de temporários, serviço de exclusão remota/local e auditoria estática + sintaxe TypeScript da Edge Function delete-account (64/64 testes no PR atual).
 - Escopo dividido em issues técnicas menores com dependências mapeadas e entregas via feature branches e Draft Pull Requests.
 
 **Limitações conhecidas:**
-- Fases 1 e 2 já mescladas na main e alinhamento documental/arquitetural entregue em Draft PR; evolução para workspaces para 2 usuários (remoção dos resíduos de animação piloto no código), controle mensal Previsto vs. Realizado, lançamentos/Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, monetização e preparação de publicação nas lojas seguem nas próximas issues do backlog.
+- Fases 1, 2 e o alinhamento documental já foram mesclados na main; a evolução de fundação para Workspaces (2 usuários), Drift v2, RLS anti-recursão e remoção completa de temas animados está em Draft PR aguardando revisão/aceite.
+- Implementação dos módulos de Controle Mensal Previsto vs. Realizado, lançamentos/Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, compartilhamento 2FA, monetização e preparação de publicação nas lojas segue na sequência do backlog.
 
 **Stack:** `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `Supabase Auth + MFA TOTP` `Supabase Edge Functions` `Biometria local` `GitHub Actions`
 
@@ -103,6 +103,9 @@ _Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setu
 
 ### Atualizações recentes
 
+- **2026-12-11 — Prévio:** Evolução da fundação Drift v2 e Supabase RLS para workspaces de até 2 usuários, gerador UUID v7, consolidação modular no AppShell, remoção total de temas animados e cobertura LGPD de workspaces (Draft PR).
+  - _Como:_ Migração SQLite v1 -> v2 preservando dados locais e adicionando Workspaces/WorkspaceMembers com limite de 2 usuários, migration PostgreSQL com funções SECURITY DEFINER anti-recursão e RLS estrito, remoção integral de sprite sheets e animações mantendo apenas fundos estáticos com FilterQuality.none, e expansão da exportação JSON/CSV + exclusão remota LGPD — validados em Docker Flutter (64/64 testes, dart analyze zerado) e checagem TypeScript.
+  - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `Edge Functions (TypeScript)` `GitHub Actions`
 - **2026-12-11 — Prévio:** Alinhamento arquitetural e documental para os módulos definitivos: controle mensal Previsto vs. Realizado, parcelamentos com Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, temas estáticos e workspaces para até 2 usuários.
   - _Como:_ Padronização das entidades centrais (workspaces, workspace_members, categories, category_budgets, transactions, financing_contracts, plans e plan_contributions) com UUID v7, autoria (created_by) e RLS estrito por workspace, definição explícita de temas exclusivamente estáticos (FilterQuality.none) e validação completa no CI (dart format, dart analyze e 58/58 testes).
   - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `GitHub Actions`
@@ -124,9 +127,6 @@ _Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setu
 - **2026-11-27 — CECI:** Conclusão da base inicial do MVP com ambiente Docker HTTPS, API Laravel e validação E2E em modo offline.
   - _Como:_ Containers Docker Compose com Nginx HTTPS, PHP-FPM, PostgreSQL e Redis; API com Sanctum validada por testes backend e suíte Playwright verificando login, navegação e comportamento sem conexão.
   - _Stack:_ `Laravel` `PHP` `PostgreSQL` `Redis` `React` `Dexie.js` `Docker` `Playwright`
-- **2026-11-26 — CECI:** Armazenamento local e fila de sincronização offline no frontend PWA.
-  - _Como:_ Modelagem do banco local no navegador com Dexie.js (IndexedDB) para guardar alterações feitas sem rede e enviar ao backend após reconexão.
-  - _Stack:_ `React` `TypeScript` `Dexie.js` `IndexedDB` `Service Worker`
 
 <details>
 <summary>Como atualizar este README</summary>

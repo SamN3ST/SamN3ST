@@ -2,6 +2,13 @@
   {
     "date": "2026-12-11",
     "project": "Prévio",
+    "what": "Evolução da fundação Drift v2 e Supabase RLS para workspaces de até 2 usuários, gerador UUID v7, consolidação modular no AppShell, remoção total de temas animados e cobertura LGPD de workspaces (Draft PR).",
+    "how": "Migração SQLite v1 -> v2 preservando dados locais e adicionando Workspaces/WorkspaceMembers com limite de 2 usuários, migration PostgreSQL com funções SECURITY DEFINER anti-recursão e RLS estrito, remoção integral de sprite sheets e animações mantendo apenas fundos estáticos com FilterQuality.none, e expansão da exportação JSON/CSV + exclusão remota LGPD — validados em Docker Flutter (64/64 testes, dart analyze zerado) e checagem TypeScript.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "Edge Functions (TypeScript)", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "Prévio",
     "what": "Alinhamento arquitetural e documental para os módulos definitivos: controle mensal Previsto vs. Realizado, parcelamentos com Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, temas estáticos e workspaces para até 2 usuários.",
     "how": "Padronização das entidades centrais (workspaces, workspace_members, categories, category_budgets, transactions, financing_contracts, plans e plan_contributions) com UUID v7, autoria (created_by) e RLS estrito por workspace, definição explícita de temas exclusivamente estáticos (FilterQuality.none) e validação completa no CI (dart format, dart analyze e 58/58 testes).",
     "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "GitHub Actions"]
