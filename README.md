@@ -77,32 +77,34 @@ _Repositório privado · Em desenvolvimento (Etapa 1 do MVP concluída)_
 ---
 
 #### Prévio — Planejamento Financeiro Mobile
-_Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setup, Identidade Visual, Drift/RLS, Auth/MFA, Biometria e LGPD)_
+_Repositório privado · v1 concluída e mesclada na main (Design System 60-30-10, Orçamento Mensal, Parcelamentos/Simulação, SAC/Price, Projeção 12-48m, Planos/Aposentadoria, Compartilhamento 2FA, Monetização e LGPD + build .aab)_
 
-**Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.
+**Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas, parcelamentos e dívidas impactam o planejamento multi-meses e a aposentadoria, além de falharem sem internet.
 
 **Como está sendo construído:**
-- Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod, tema Material 3 (figuras tabulares), navegação consolidada para os módulos definitivos (Mensal/Orçamento, Projeção, Planos e Ajustes) e temas pixel art exclusivamente estáticos com FilterQuality.none.
-- Persistência local Offline-First em SQLite usando Drift (migração segura v1 -> v2 preservando perfis/preferências e adicionando workspaces e workspace_members para até 2 usuários com chaves UUID v7, created_by e sync_status) e convenção estrita de valores monetários em centavos inteiros int.
-- Cliente Supabase configurado exclusivamente via --dart-define (operando offline sem erros quando não configurado) e migrations PostgreSQL com Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) anti-recursão via funções SECURITY DEFINER por workspace e usuário, sem integração bancária.
-- Camada de segurança e conta com login E-mail/Senha e Google Sign-In (ID Token + nonce SHA-256), MFA TOTP nativo (QR Code, verificação AAL2 e revogação), bloqueio biométrico local opcional (local_auth) e controles LGPD de exportação JSON/CSV RFC 4180 offline-first + exclusão completa em 1 clique via Edge Function TypeScript cobrindo perfis e workspaces.
+- Aplicativo Flutter (Android/iOS) Feature-First com Riverpod, Design System 60-30-10 próprio (Lora, Inter e JetBrainsMono offline em bundle, zero cores hardcoded fora do tema) e catálogo de temas Pixel Art exclusivamente estáticos com FilterQuality.none.
+- Persistência Offline-First em SQLite via Drift com migração incremental v1 -> v8 (workspaces para até 2 usuários com UUID v7, categorias, orçamentos mensais, regras temporais, lançamentos em parcelas exatas, financiamentos SAC/Price, planos com histórico de aportes, convites 2FA e entitlements) estritamente em centavos inteiros (int).
+- Backend Supabase com 7 migrations PostgreSQL usando Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) anti-recursão via funções SECURITY DEFINER por workspace_id, Edge Functions TypeScript (delete-account LGPD e validate-trial com relógio do servidor) e zero integração bancária.
+- Segurança e monetização prontas para loja: login E-mail/Senha + Google Sign-In, MFA TOTP nativo (AAL2 exigido no aceite de compartilhamento com revogação instantânea), biometria local opcional, exportação LGPD JSON/CSV RFC 4180, Política de Privacidade e catálogo Google Play Billing + AdMob suprimido durante trial no servidor ou compra vitalícia.
 
 **Validação e testes:**
-- Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze) e testes (flutter test) em todos os Pull Requests e na main.
-- Testes unitários e de widgets permanentes cobrindo ProviderScope, carregamento de assets de marca/temas estáticos, renderização FilterQuality.none, UUID v7 (RFC 9562), CRUD Drift em memória, migração real SQLite v1 -> v2 sem perda de dados, bootstrap offline-first/sync de workspaces e auditoria das migrations RLS.
-- Cobertura automatizada validando AuthController, AuthGate integrado (sessão + MFA AAL2 + bloqueio biométrico), fluxo TOTP AAL1/AAL2, BiometricLockGate/Controller, SettingsView completa, serialização JSON/CSV RFC 4180 com remoção de temporários, serviço de exclusão remota/local e auditoria estática + sintaxe TypeScript da Edge Function delete-account (64/64 testes no PR atual).
-- Escopo dividido em issues técnicas menores com dependências mapeadas e entregas via feature branches e Draft Pull Requests.
+- Pipeline de CI no GitHub Actions verde em todos os merges até a main (dart format --set-exit-if-changed . em 174 arquivos, dart analyze com 0 issues e 121/121 testes aprovados sem skips).
+- Cobertura unitária e de widgets para aritmética exata em centavos, migrações SQLite reais (v1 até v8), orçamento Previsto vs. Realizado, divisão exata de centavos em parcelas, SAC/Price e amortização, projeção multi-meses com meses de alívio, motor bidirecional de juros compostos, fluxo 2FA AAL2, políticas de trial/AdMob e cobertura LGPD ponta a ponta.
+- Checagem sintática das Edge Functions TypeScript (delete-account e validate-trial) via Node stripTypeScriptTypes e geração verificada do pacote Android release (flutter build appbundle --release -> app-release.aab).
 
 **Limitações conhecidas:**
-- Fases 1, 2 e o alinhamento documental já foram mesclados na main; a evolução de fundação para Workspaces (2 usuários), Drift v2, RLS anti-recursão e remoção completa de temas animados está em Draft PR aguardando revisão/aceite.
-- Implementação dos módulos de Controle Mensal Previsto vs. Realizado, lançamentos/Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, compartilhamento 2FA, monetização e preparação de publicação nas lojas segue na sequência do backlog.
+- Publicação efetiva na Google Play Store aguarda geração local da keystore de produção fora do Git e execução do Teste Fechado (12 testadores por 14 dias corridos).
+- Publicação na Apple App Store (iOS) permanece fora do escopo desta v1.
 
-**Stack:** `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `Supabase Auth + MFA TOTP` `Supabase Edge Functions` `Biometria local` `GitHub Actions`
+**Stack:** `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `Supabase Auth + MFA TOTP` `Supabase Edge Functions` `Google Play Billing / AdMob` `GitHub Actions`
 
 ---
 
 ### Atualizações recentes
 
+- **2026-12-11 — Prévio:** Conclusão e merge integral da v1 do Prévio na main: Design System 60-30-10 offline, Controle Mensal Previsto vs. Realizado, Lançamentos/Simulação com parcelas exatas, Financiamentos SAC/Price com amortização, Projeção Multi-Meses (12-48m), Planos & Aposentadoria com juros compostos, Compartilhamento 2FA (AAL2), Trial 3 dias validado no servidor + Billing + Temas Estáticos, LGPD end-to-end e build Android release (.aab).
+  - _Como:_ Migrações incrementais Drift v1 -> v8 e 7 migrations SQL com RLS estrito por workspace_id e centavos inteiros (bigint/int), validação integral em Docker Flutter (dart format --set-exit-if-changed em 174 arquivos, dart analyze zerado, 121/121 testes aprovados e flutter build appbundle --release gerando o .aab de release), checagem de sintaxe Node nas Edge Functions TypeScript e merges sequenciais com CI verde no GitHub Actions.
+  - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `MFA TOTP (AAL2)` `Edge Functions (TypeScript)` `Google Play Billing / AdMob` `GitHub Actions`
 - **2026-12-11 — Prévio:** Evolução da fundação Drift v2 e Supabase RLS para workspaces de até 2 usuários, gerador UUID v7, consolidação modular no AppShell, remoção total de temas animados e cobertura LGPD de workspaces (Draft PR).
   - _Como:_ Migração SQLite v1 -> v2 preservando dados locais e adicionando Workspaces/WorkspaceMembers com limite de 2 usuários, migration PostgreSQL com funções SECURITY DEFINER anti-recursão e RLS estrito, remoção integral de sprite sheets e animações mantendo apenas fundos estáticos com FilterQuality.none, e expansão da exportação JSON/CSV + exclusão remota LGPD — validados em Docker Flutter (64/64 testes, dart analyze zerado) e checagem TypeScript.
   - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `Edge Functions (TypeScript)` `GitHub Actions`
@@ -124,9 +126,6 @@ _Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setu
 - **2026-12-02 — Prévio:** Configuração inicial do repositório, pipeline CI e quebra do backlog inicial em issues técnicas.
   - _Como:_ Workflow no GitHub Actions validando dart format, dart analyze e flutter test em Pull Requests; definição das primeiras fases cobrindo setup Flutter, persistência local com Drift e regras de acesso RLS no Supabase.
   - _Stack:_ `Flutter` `Dart` `Drift (SQLite)` `Supabase` `GitHub Actions`
-- **2026-11-27 — CECI:** Conclusão da base inicial do MVP com ambiente Docker HTTPS, API Laravel e validação E2E em modo offline.
-  - _Como:_ Containers Docker Compose com Nginx HTTPS, PHP-FPM, PostgreSQL e Redis; API com Sanctum validada por testes backend e suíte Playwright verificando login, navegação e comportamento sem conexão.
-  - _Stack:_ `Laravel` `PHP` `PostgreSQL` `Redis` `React` `Dexie.js` `Docker` `Playwright`
 
 <details>
 <summary>Como atualizar este README</summary>

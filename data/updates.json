@@ -2,6 +2,13 @@
   {
     "date": "2026-12-11",
     "project": "Prévio",
+    "what": "Conclusão e merge integral da v1 do Prévio na main: Design System 60-30-10 offline, Controle Mensal Previsto vs. Realizado, Lançamentos/Simulação com parcelas exatas, Financiamentos SAC/Price com amortização, Projeção Multi-Meses (12-48m), Planos & Aposentadoria com juros compostos, Compartilhamento 2FA (AAL2), Trial 3 dias validado no servidor + Billing + Temas Estáticos, LGPD end-to-end e build Android release (.aab).",
+    "how": "Migrações incrementais Drift v1 -> v8 e 7 migrations SQL com RLS estrito por workspace_id e centavos inteiros (bigint/int), validação integral em Docker Flutter (dart format --set-exit-if-changed em 174 arquivos, dart analyze zerado, 121/121 testes aprovados e flutter build appbundle --release gerando o .aab de release), checagem de sintaxe Node nas Edge Functions TypeScript e merges sequenciais com CI verde no GitHub Actions.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "MFA TOTP (AAL2)", "Edge Functions (TypeScript)", "Google Play Billing / AdMob", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "Prévio",
     "what": "Evolução da fundação Drift v2 e Supabase RLS para workspaces de até 2 usuários, gerador UUID v7, consolidação modular no AppShell, remoção total de temas animados e cobertura LGPD de workspaces (Draft PR).",
     "how": "Migração SQLite v1 -> v2 preservando dados locais e adicionando Workspaces/WorkspaceMembers com limite de 2 usuários, migration PostgreSQL com funções SECURITY DEFINER anti-recursão e RLS estrito, remoção integral de sprite sheets e animações mantendo apenas fundos estáticos com FilterQuality.none, e expansão da exportação JSON/CSV + exclusão remota LGPD — validados em Docker Flutter (64/64 testes, dart analyze zerado) e checagem TypeScript.",
     "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "Edge Functions (TypeScript)", "GitHub Actions"]
