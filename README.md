@@ -82,10 +82,11 @@ _Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setu
 **Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.
 
 **Como está sendo construído:**
-- Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod, tema Material 3 (figuras tabulares) e sistema de temas pixel art com FilterQuality.none e desativação de animações para acessibilidade/bateria.
+- Aplicativo Flutter (Android/iOS) organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod, tema Material 3 (figuras tabulares) e sistema de temas pixel art exclusivamente estáticos com FilterQuality.none (sem temas animados).
 - Persistência local Offline-First em SQLite usando Drift (tabelas de perfis e preferências tipadas, DAOs e convenção estrita de valores monetários em centavos inteiros int).
 - Cliente Supabase configurado exclusivamente via --dart-define (operando offline sem erros quando não configurado) e migration PostgreSQL inicial com Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) restrito a auth.uid(), sem integração bancária.
 - Camada de segurança e conta da Fase 2 com login E-mail/Senha e Google Sign-In (ID Token + nonce SHA-256), MFA TOTP nativo (QR Code, verificação AAL2 e revogação), bloqueio biométrico local opcional (local_auth) sensível ao ciclo de vida e controles LGPD de exportação JSON/CSV RFC 4180 offline-first + exclusão em 1 clique via Edge Function TypeScript.
+- Arquitetura de domínio padronizada para controle mensal Previsto vs. Realizado por categoria, lançamentos parcelados com Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, módulo unificado de Planos (juros compostos bidirecional) e workspaces para até 2 usuários com UUID v7, autoria (created_by) e RLS.
 
 **Validação e testes:**
 - Pipeline de CI no GitHub Actions ativo sem skips, validando formatação (dart format), análise estática estrita (dart analyze) e testes (flutter test) em todos os Pull Requests e na main.
@@ -94,7 +95,7 @@ _Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setu
 - Escopo dividido em issues técnicas menores com dependências mapeadas e entregas via feature branches e Draft Pull Requests.
 
 **Limitações conhecidas:**
-- Motor financeiro de juros compostos bidirecional (sonhos e aposentadoria), sincronização incremental offline-para-nuvem, compartilhamento entre usuários, monetização e preparação de publicação nas lojas ainda estão nas próximas fases do backlog (Fases 3 a 6).
+- Fases 1 e 2 já mescladas na main e alinhamento documental/arquitetural entregue em Draft PR; evolução para workspaces para 2 usuários (remoção dos resíduos de animação piloto no código), controle mensal Previsto vs. Realizado, lançamentos/Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, monetização e preparação de publicação nas lojas seguem nas próximas issues do backlog.
 
 **Stack:** `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `Supabase Auth + MFA TOTP` `Supabase Edge Functions` `Biometria local` `GitHub Actions`
 
@@ -102,6 +103,9 @@ _Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setu
 
 ### Atualizações recentes
 
+- **2026-12-11 — Prévio:** Alinhamento arquitetural e documental para os módulos definitivos: controle mensal Previsto vs. Realizado, parcelamentos com Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, temas estáticos e workspaces para até 2 usuários.
+  - _Como:_ Padronização das entidades centrais (workspaces, workspace_members, categories, category_budgets, transactions, financing_contracts, plans e plan_contributions) com UUID v7, autoria (created_by) e RLS estrito por workspace, definição explícita de temas exclusivamente estáticos (FilterQuality.none) e validação completa no CI (dart format, dart analyze e 58/58 testes).
+  - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `GitHub Actions`
 - **2026-12-10 — Prévio:** Consolidação e merge integral da Fase 2 na branch main: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo (AAL1/AAL2), bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first e exclusão de conta em 1 clique).
   - _Como:_ Integração unificada de AuthGate (sessão + MFA AAL2 + bloqueio biométrico) e SettingsView (MFA + biometria + privacidade LGPD) após revisão dos PRs, validada em Docker Flutter (dart format, dart analyze sem issues, 58/58 testes passando), checagem de sintaxe TypeScript da Edge Function delete-account e CI verde no GitHub Actions.
   - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase Auth` `MFA TOTP` `Biometria local` `Edge Functions (TypeScript)` `GitHub Actions`
@@ -123,9 +127,6 @@ _Repositório privado · Em desenvolvimento (Fases 1 e 2 mescladas na main: Setu
 - **2026-11-26 — CECI:** Armazenamento local e fila de sincronização offline no frontend PWA.
   - _Como:_ Modelagem do banco local no navegador com Dexie.js (IndexedDB) para guardar alterações feitas sem rede e enviar ao backend após reconexão.
   - _Stack:_ `React` `TypeScript` `Dexie.js` `IndexedDB` `Service Worker`
-- **2026-11-24 — CECI:** Estrutura inicial da API Laravel, banco PostgreSQL e ambiente local com TLS.
-  - _Como:_ Migrations iniciais no PostgreSQL, configuração de filas com Redis e proxy Nginx HTTPS no Docker Compose para permitir testes reais de Service Worker localmente.
-  - _Stack:_ `Laravel` `PHP` `PostgreSQL` `Redis` `Docker` `Nginx`
 
 <details>
 <summary>Como atualizar este README</summary>

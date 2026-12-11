@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-11",
+    "project": "Prévio",
+    "what": "Alinhamento arquitetural e documental para os módulos definitivos: controle mensal Previsto vs. Realizado, parcelamentos com Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, temas estáticos e workspaces para até 2 usuários.",
+    "how": "Padronização das entidades centrais (workspaces, workspace_members, categories, category_budgets, transactions, financing_contracts, plans e plan_contributions) com UUID v7, autoria (created_by) e RLS estrito por workspace, definição explícita de temas exclusivamente estáticos (FilterQuality.none) e validação completa no CI (dart format, dart analyze e 58/58 testes).",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "GitHub Actions"]
+  },
+  {
     "date": "2026-12-10",
     "project": "Prévio",
     "what": "Consolidação e merge integral da Fase 2 na branch main: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo (AAL1/AAL2), bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first e exclusão de conta em 1 clique).",
