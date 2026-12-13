@@ -37,22 +37,23 @@
     "slug": "previo-app",
     "name": "Prévio — Planejamento Financeiro Mobile",
     "visibility": "Repositório privado",
-    "status": "v1 concluída e mesclada na main (Design System 60-30-10, Orçamento Mensal, Parcelamentos/Simulação, SAC/Price, Projeção 12-48m, Planos/Aposentadoria, Compartilhamento 2FA, Monetização e LGPD + build .aab)",
+    "status": "v1 concluída na main; v2 em andamento (remoção de temas Pixel Art, login obrigatório com Acesso Anônimo Local, CRUD de categorias, UX clean 4 abas e Conquistas)",
     "problem": "Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas, parcelamentos e dívidas impactam o planejamento multi-meses e a aposentadoria, além de falharem sem internet.",
     "approach": [
-      "Aplicativo Flutter (Android/iOS) Feature-First com Riverpod, Design System 60-30-10 próprio (Lora, Inter e JetBrainsMono offline em bundle, zero cores hardcoded fora do tema) e catálogo de temas Pixel Art exclusivamente estáticos com FilterQuality.none.",
+      "Aplicativo Flutter (Android) Feature-First com Riverpod, Material 3 (Lora, Inter e JetBrainsMono offline em bundle, zero cores hardcoded fora do tema) e foco em UX clean com revelação progressiva sem temas Pixel Art.",
       "Persistência Offline-First em SQLite via Drift com migração incremental v1 -> v8 (workspaces para até 2 usuários com UUID v7, categorias, orçamentos mensais, regras temporais, lançamentos em parcelas exatas, financiamentos SAC/Price, planos com histórico de aportes, convites 2FA e entitlements) estritamente em centavos inteiros (int).",
       "Backend Supabase com 7 migrations PostgreSQL usando Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) anti-recursão via funções SECURITY DEFINER por workspace_id, Edge Functions TypeScript (delete-account LGPD e validate-trial com relógio do servidor) e zero integração bancária.",
-      "Segurança e monetização prontas para loja: login E-mail/Senha + Google Sign-In, MFA TOTP nativo (AAL2 exigido no aceite de compartilhamento com revogação instantânea), biometria local opcional, exportação LGPD JSON/CSV RFC 4180, Política de Privacidade e catálogo Google Play Billing + AdMob suprimido durante trial no servidor ou compra vitalícia."
+      "Segurança e monetização prontas para loja: login E-mail/Senha + Google Sign-In, MFA TOTP nativo (AAL2 exigido no aceite de compartilhamento com revogação instantânea), biometria local opcional, exportação LGPD JSON/CSV RFC 4180, Política de Privacidade, trial de 3 dias, AdMob discreto pós-trial e compra única remove_ads_lifetime via Google Play Billing."
     ],
     "validation": [
-      "Pipeline de CI no GitHub Actions verde em todos os merges até a main (dart format --set-exit-if-changed . em 174 arquivos, dart analyze com 0 issues e 121/121 testes aprovados sem skips).",
+      "Pipeline de CI no GitHub Actions verde em todos os merges até a main e na branch v2 atual (dart format --set-exit-if-changed . em 170 arquivos, dart analyze com 0 issues e 116/116 testes aprovados sem skips após remoção dos testes de temas Pixel Art).",
       "Cobertura unitária e de widgets para aritmética exata em centavos, migrações SQLite reais (v1 até v8), orçamento Previsto vs. Realizado, divisão exata de centavos em parcelas, SAC/Price e amortização, projeção multi-meses com meses de alívio, motor bidirecional de juros compostos, fluxo 2FA AAL2, políticas de trial/AdMob e cobertura LGPD ponta a ponta.",
       "Checagem sintática das Edge Functions TypeScript (delete-account e validate-trial) via Node stripTypeScriptTypes e geração verificada do pacote Android release (flutter build appbundle --release -> app-release.aab)."
     ],
     "knownLimitations": [
+      "Evoluções da v2 (Design System Material 3 nativo unificado, Acesso Anônimo Local no Auth Gate, UX clean de 4 abas, CRUD de exclusão segura de categorias, Bottom Sheet guiado e Histórico de Conquistas) estão planejadas na fila sequencial após a issue atual.",
       "Publicação efetiva na Google Play Store aguarda geração local da keystore de produção fora do Git e execução do Teste Fechado (12 testadores por 14 dias corridos).",
-      "Publicação na Apple App Store (iOS) permanece fora do escopo desta v1."
+      "Publicação na Apple App Store (iOS) permanece fora do escopo."
     ],
     "stack": [
       "Flutter",

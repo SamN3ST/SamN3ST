@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-13",
+    "project": "Prévio",
+    "what": "Remoção definitiva de temas Pixel Art e packs pagos de temas, mantendo monetização limpa (trial de 3 dias, AdMob discreto e compra única remove_ads_lifetime) e consolidando o escopo v2 para acesso obrigatório (Conta Autenticada 2FA ou Acesso Anônimo Local), CRUD completo de categorias, UX clean (4 abas + revelação progressiva) e Planos com Histórico de Conquistas (Draft PR).",
+    "how": "Limpeza ponta a ponta de assets, widgets, catálogo, SKUs, Edge Function validate-trial e exportação LGPD mantendo compatibilidade do schema SQLite v8 e migrations RLS, validada em Docker Flutter com dart format --set-exit-if-changed . (170 arquivos), dart analyze (0 issues) e 116/116 testes aprovados, além de auditoria grep sem referências residuais nem blocos else.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "MFA TOTP (AAL2)", "Edge Functions (TypeScript)", "Google Play Billing / AdMob", "GitHub Actions"]
+  },
+  {
     "date": "2026-12-11",
     "project": "Prévio",
     "what": "Conclusão e merge integral da v1 do Prévio na main: Design System 60-30-10 offline, Controle Mensal Previsto vs. Realizado, Lançamentos/Simulação com parcelas exatas, Financiamentos SAC/Price com amortização, Projeção Multi-Meses (12-48m), Planos & Aposentadoria com juros compostos, Compartilhamento 2FA (AAL2), Trial 3 dias validado no servidor + Billing + Temas Estáticos, LGPD end-to-end e build Android release (.aab).",
