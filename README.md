@@ -77,23 +77,22 @@ _Repositório privado · Em desenvolvimento (Etapa 1 do MVP concluída)_
 ---
 
 #### Prévio — Planejamento Financeiro Mobile
-_Repositório privado · v1 concluída na main; v2 em andamento (remoção de temas Pixel Art, login obrigatório com Acesso Anônimo Local, CRUD de categorias, UX clean 4 abas e Conquistas)_
+_Repositório privado · v2 concluída na main (pronta para Teste Fechado na Google Play Store)_
 
 **Problema:** Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas, parcelamentos e dívidas impactam o planejamento multi-meses e a aposentadoria, além de falharem sem internet.
 
 **Como está sendo construído:**
-- Aplicativo Flutter (Android) Feature-First com Riverpod, Material 3 (Lora, Inter e JetBrainsMono offline em bundle, zero cores hardcoded fora do tema) e foco em UX clean com revelação progressiva sem temas Pixel Art.
-- Persistência Offline-First em SQLite via Drift com migração incremental v1 -> v8 (workspaces para até 2 usuários com UUID v7, categorias, orçamentos mensais, regras temporais, lançamentos em parcelas exatas, financiamentos SAC/Price, planos com histórico de aportes, convites 2FA e entitlements) estritamente em centavos inteiros (int).
-- Backend Supabase com 7 migrations PostgreSQL usando Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) anti-recursão via funções SECURITY DEFINER por workspace_id, Edge Functions TypeScript (delete-account LGPD e validate-trial com relógio do servidor) e zero integração bancária.
-- Segurança e monetização prontas para loja: login E-mail/Senha + Google Sign-In, MFA TOTP nativo (AAL2 exigido no aceite de compartilhamento com revogação instantânea), biometria local opcional, exportação LGPD JSON/CSV RFC 4180, Política de Privacidade, trial de 3 dias, AdMob discreto pós-trial e compra única remove_ads_lifetime via Google Play Billing.
+- Aplicativo Flutter (Android) Feature-First com Riverpod, Material 3 nativo (paletas Branco Saca e Preto Botânico, sem temas Pixel Art, zero cores hardcoded fora do tema e UX clean em 4 abas com Modo Privacidade e Bottom Sheet guiado Lançar/Simular).
+- Persistência Offline-First em SQLite via Drift com migração incremental v1 -> v11 (workspaces para até 2 usuários com isLocalOnly e UUID v7, categorias com exclusão segura/destaque na Home, orçamentos mensais, regras temporais, parcelas exatas, financiamentos SAC/Price, planos com Histórico de Conquistas, convites 2FA e entitlements) estritamente em centavos inteiros (int).
+- Backend Supabase com 10 migrations PostgreSQL usando Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) anti-recursão via funções SECURITY DEFINER por workspace_id, Edge Functions TypeScript (delete-account LGPD e validate-trial) e zero integração bancária.
+- Segurança e monetização prontas para loja: Auth Gate obrigatório (E-mail/Senha, Google Sign-In ou Acesso Anônimo Local isolado), MFA TOTP nativo (AAL2 exigido no compartilhamento bloqueado no anônimo), biometria local opcional, exportação LGPD JSON/CSV RFC 4180, trial de 72h (servidor ou local com guarda monotônica anti-retrocesso), AdMob discreto e compra única remove_ads_lifetime via Google Play Billing.
 
 **Validação e testes:**
-- Pipeline de CI no GitHub Actions verde em todos os merges até a main e na branch v2 atual (dart format --set-exit-if-changed . em 170 arquivos, dart analyze com 0 issues e 116/116 testes aprovados sem skips após remoção dos testes de temas Pixel Art).
-- Cobertura unitária e de widgets para aritmética exata em centavos, migrações SQLite reais (v1 até v8), orçamento Previsto vs. Realizado, divisão exata de centavos em parcelas, SAC/Price e amortização, projeção multi-meses com meses de alívio, motor bidirecional de juros compostos, fluxo 2FA AAL2, políticas de trial/AdMob e cobertura LGPD ponta a ponta.
-- Checagem sintática das Edge Functions TypeScript (delete-account e validate-trial) via Node stripTypeScriptTypes e geração verificada do pacote Android release (flutter build appbundle --release -> app-release.aab).
+- Pipeline de CI no GitHub Actions verde em todos os merges até a main (v1 e v2), validado na main limpa em Docker Flutter (dart format --set-exit-if-changed . em 177 arquivos, dart analyze com 0 issues e 137/137 testes aprovados sem skips).
+- Cobertura unitária e de widgets para aritmética exata em centavos, migrações SQLite reais (v1 até v11), Auth Gate + Acesso Anônimo Local, UX 4 abas + Modo Privacidade, CRUD/exclusão segura de categorias, Bottom Sheet guiado em tertiary, SAC/Price, projeção multi-meses, Planos Ativos/Conquistas, bloqueio anônimo no compartilhamento 2FA, trial local/remoto protegido + AdMob e conformidade LGPD.
+- Checagem sintática das Edge Functions TypeScript (delete-account e validate-trial) e geração verificada do pacote Android release (flutter build appbundle --release -> app-release.aab).
 
 **Limitações conhecidas:**
-- Evoluções da v2 (Design System Material 3 nativo unificado, Acesso Anônimo Local no Auth Gate, UX clean de 4 abas, CRUD de exclusão segura de categorias, Bottom Sheet guiado e Histórico de Conquistas) estão planejadas na fila sequencial após a issue atual.
 - Publicação efetiva na Google Play Store aguarda geração local da keystore de produção fora do Git e execução do Teste Fechado (12 testadores por 14 dias corridos).
 - Publicação na Apple App Store (iOS) permanece fora do escopo.
 
@@ -103,6 +102,9 @@ _Repositório privado · v1 concluída na main; v2 em andamento (remoção de te
 
 ### Atualizações recentes
 
+- **2026-12-14 — Prévio:** Conclusão e merge integral da v2 do Prévio na main (Issues #38 a #45): Design System Material 3 nativo (Branco Saca e Preto Botânico), Auth Gate obrigatório com Acesso Anônimo Local isolado, UX clean em 4 abas com Modo Privacidade, CRUD e exclusão segura de categorias com destaque na Home, Bottom Sheet guiado Lançar/Simular em tertiary, Orçamento segmentado com Financiamentos SAC/Price e Projeção Multi-Meses, Planos com Histórico de Conquistas, bloqueio estrito de compartilhamento no anônimo e monetização limpa com trial protegido de 72h.
+  - _Como:_ Evolução incremental Drift v1 -> v11 (com guarda _addColumnIfMissing) e 10 migrations PostgreSQL RLS, validação integral em Docker Flutter sobre a main limpa (dart format --set-exit-if-changed em 177 arquivos, dart analyze sem issues e 137/137 testes aprovados), auditoria estática sem blocos else/else if e build Android release verificado (flutter build appbundle --release -> app-release.aab).
+  - _Stack:_ `Flutter` `Dart` `Riverpod` `Material 3` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `MFA TOTP (AAL2)` `Edge Functions (TypeScript)` `Google Play Billing / AdMob` `GitHub Actions`
 - **2026-12-13 — Prévio:** Remoção definitiva de temas Pixel Art e packs pagos de temas, mantendo monetização limpa (trial de 3 dias, AdMob discreto e compra única remove_ads_lifetime) e consolidando o escopo v2 para acesso obrigatório (Conta Autenticada 2FA ou Acesso Anônimo Local), CRUD completo de categorias, UX clean (4 abas + revelação progressiva) e Planos com Histórico de Conquistas (Draft PR).
   - _Como:_ Limpeza ponta a ponta de assets, widgets, catálogo, SKUs, Edge Function validate-trial e exportação LGPD mantendo compatibilidade do schema SQLite v8 e migrations RLS, validada em Docker Flutter com dart format --set-exit-if-changed . (170 arquivos), dart analyze (0 issues) e 116/116 testes aprovados, além de auditoria grep sem referências residuais nem blocos else.
   - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase (PostgreSQL + RLS)` `MFA TOTP (AAL2)` `Edge Functions (TypeScript)` `Google Play Billing / AdMob` `GitHub Actions`
@@ -124,6 +126,3 @@ _Repositório privado · v1 concluída na main; v2 em andamento (remoção de te
 - **2026-12-03 — Prévio:** Conclusão da Fase 1 em Draft PRs: identidade visual e vitrine Google Play, catálogo de temas pixel art piloto com controle de animações e fundação offline-first com Drift (SQLite) + Supabase RLS.
   - _Como:_ Geração e validação de 3 opções de logo e assets Play Store (1024x1024 e 1024x500), dois temas pixel art originais (4 quadros alinhados) renderizados com FilterQuality.none, schema local Drift com DAOs/providers Riverpod validado em memória, cliente Supabase via --dart-define operando offline e migration PostgreSQL com ENABLE/FORCE ROW LEVEL SECURITY — todos validados no Docker/CI com dart format, dart analyze (0 issues) e flutter test.
   - _Stack:_ `Flutter` `Dart` `Riverpod` `Drift (SQLite)` `Supabase` `PostgreSQL (RLS)` `GitHub Actions`
-- **2026-12-02 — Prévio:** Bootstrap do aplicativo mobile Flutter com arquitetura Feature-First + Riverpod, tema Material 3 (Light/Dark com figuras tabulares), contratos base e ativação integral do pipeline de CI.
-  - _Como:_ Scaffold Android/iOS em Flutter 3.44 / Dart 3.12, valores monetários tipados em centavos inteiros, análise estática estrita (strict-casts, strict-inference, strict-raw-types) e smoke tests cobrindo ProviderScope, tema, navegação e aritmética em centavos — validados no CI com dart format, dart analyze (0 issues) e flutter test (6/6 passando).
-  - _Stack:_ `Flutter` `Dart` `Riverpod` `Material 3` `GitHub Actions`

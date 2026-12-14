@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-14",
+    "project": "Prévio",
+    "what": "Conclusão e merge integral da v2 do Prévio na main (Issues #38 a #45): Design System Material 3 nativo (Branco Saca e Preto Botânico), Auth Gate obrigatório com Acesso Anônimo Local isolado, UX clean em 4 abas com Modo Privacidade, CRUD e exclusão segura de categorias com destaque na Home, Bottom Sheet guiado Lançar/Simular em tertiary, Orçamento segmentado com Financiamentos SAC/Price e Projeção Multi-Meses, Planos com Histórico de Conquistas, bloqueio estrito de compartilhamento no anônimo e monetização limpa com trial protegido de 72h.",
+    "how": "Evolução incremental Drift v1 -> v11 (com guarda _addColumnIfMissing) e 10 migrations PostgreSQL RLS, validação integral em Docker Flutter sobre a main limpa (dart format --set-exit-if-changed em 177 arquivos, dart analyze sem issues e 137/137 testes aprovados), auditoria estática sem blocos else/else if e build Android release verificado (flutter build appbundle --release -> app-release.aab).",
+    "stack": ["Flutter", "Dart", "Riverpod", "Material 3", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "MFA TOTP (AAL2)", "Edge Functions (TypeScript)", "Google Play Billing / AdMob", "GitHub Actions"]
+  },
+  {
     "date": "2026-12-13",
     "project": "Prévio",
     "what": "Remoção definitiva de temas Pixel Art e packs pagos de temas, mantendo monetização limpa (trial de 3 dias, AdMob discreto e compra única remove_ads_lifetime) e consolidando o escopo v2 para acesso obrigatório (Conta Autenticada 2FA ou Acesso Anônimo Local), CRUD completo de categorias, UX clean (4 abas + revelação progressiva) e Planos com Histórico de Conquistas (Draft PR).",
