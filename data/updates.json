@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-15",
+    "project": "Prévio",
+    "what": "Abertura de 3 Draft PRs para autenticação remota e identidade visual: bootstrap seguro do Supabase no startup (app e preview) com diagnóstico offline/falha e suporte opcional a .env, logo vetorial PrevioLogo em CustomPainter com splash screen nativa Android/Web (Light/Dark) e background atmosférico procedural PrevioAuthBackground sem assets bitmap.",
+    "how": "Inicialização assíncrona resiliente do cliente Supabase injetada no ProviderScope mantendo fallback offline-first para Acesso Anônimo Local, componentes visuais consumindo exclusivamente tokens do ColorScheme com RepaintBoundary e shouldRepaint otimizado, validados em Docker Flutter com dart format --set-exit-if-changed ., dart analyze (0 issues) e flutter test (141/141 testes aprovados em cada entrega), sem cláusulas else nem cores hex hardcoded fora do tema.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Material 3", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "Supabase Auth + MFA TOTP", "Google Play Billing / AdMob", "GitHub Actions"]
+  },
+  {
     "date": "2026-12-14",
     "project": "Prévio",
     "what": "Conclusão e merge integral da v2 do Prévio na main (Issues #38 a #45): Design System Material 3 nativo (Branco Saca e Preto Botânico), Auth Gate obrigatório com Acesso Anônimo Local isolado, UX clean em 4 abas com Modo Privacidade, CRUD e exclusão segura de categorias com destaque na Home, Bottom Sheet guiado Lançar/Simular em tertiary, Orçamento segmentado com Financiamentos SAC/Price e Projeção Multi-Meses, Planos com Histórico de Conquistas, bloqueio estrito de compartilhamento no anônimo e monetização limpa com trial protegido de 72h.",
