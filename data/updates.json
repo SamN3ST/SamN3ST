@@ -2,8 +2,8 @@
   {
     "date": "2026-12-15",
     "project": "Prévio",
-    "what": "Abertura de 3 Draft PRs para autenticação remota e identidade visual: bootstrap seguro do Supabase no startup (app e preview) com diagnóstico offline/falha e suporte opcional a .env, logo vetorial PrevioLogo em CustomPainter com splash screen nativa Android/Web (Light/Dark) e background atmosférico procedural PrevioAuthBackground sem assets bitmap.",
-    "how": "Inicialização assíncrona resiliente do cliente Supabase injetada no ProviderScope mantendo fallback offline-first para Acesso Anônimo Local, componentes visuais consumindo exclusivamente tokens do ColorScheme com RepaintBoundary e shouldRepaint otimizado, validados em Docker Flutter com dart format --set-exit-if-changed ., dart analyze (0 issues) e flutter test (141/141 testes aprovados em cada entrega), sem cláusulas else nem cores hex hardcoded fora do tema.",
+    "what": "Conclusão e merge na main das melhorias de autenticação e identidade visual (Issues #55 a #58): bootstrap seguro do Supabase no startup (app e preview) com diagnóstico offline/falha e suporte opcional a .env, logo vetorial PrevioLogo com splash screen nativa Light/Dark, background atmosférico procedural PrevioAuthBackground e redesenho completo da tela de abertura/login com seletor em 2 abas, Bottom Sheet de recuperação, requisitos em tempo real, botão Google vetorial e hierarquia 60-30-10.",
+    "how": "Inicialização assíncrona resiliente do cliente Supabase injetada no ProviderScope com fallback offline-first preservado, componentes em CustomPainter + RepaintBoundary usando exclusivamente tokens do ColorScheme (Branco Saca / Preto Botânico) e validações completas em Docker Flutter e GitHub Actions (dart format --set-exit-if-changed em 185 arquivos, dart analyze com 0 issues, 152/152 testes aprovados e auditoria estática sem else nem cores hex hardcoded).",
     "stack": ["Flutter", "Dart", "Riverpod", "Material 3", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "Supabase Auth + MFA TOTP", "Google Play Billing / AdMob", "GitHub Actions"]
   },
   {
