@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-14",
+    "project": "Prévio",
+    "what": "Conclusão e merge integral da v2 do Prévio na main (Issues #38 a #45): Design System Material 3 nativo (Branco Saca e Preto Botânico), Auth Gate obrigatório com Acesso Anônimo Local isolado, UX clean em 4 abas com Modo Privacidade, CRUD e exclusão segura de categorias com destaque na Home, Bottom Sheet guiado Lançar/Simular em tertiary, Orçamento segmentado com Financiamentos SAC/Price e Projeção Multi-Meses, Planos com Histórico de Conquistas, bloqueio estrito de compartilhamento no anônimo e monetização limpa com trial protegido de 72h.",
+    "how": "Evolução incremental Drift v1 -> v11 (com guarda _addColumnIfMissing) e 10 migrations PostgreSQL RLS, validação integral em Docker Flutter sobre a main limpa (dart format --set-exit-if-changed em 177 arquivos, dart analyze sem issues e 137/137 testes aprovados), auditoria estática sem blocos else/else if e build Android release verificado (flutter build appbundle --release -> app-release.aab).",
+    "stack": ["Flutter", "Dart", "Riverpod", "Material 3", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "MFA TOTP (AAL2)", "Edge Functions (TypeScript)", "Google Play Billing / AdMob", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-13",
+    "project": "Prévio",
+    "what": "Remoção definitiva de temas Pixel Art e packs pagos de temas, mantendo monetização limpa (trial de 3 dias, AdMob discreto e compra única remove_ads_lifetime) e consolidando o escopo v2 para acesso obrigatório (Conta Autenticada 2FA ou Acesso Anônimo Local), CRUD completo de categorias, UX clean (4 abas + revelação progressiva) e Planos com Histórico de Conquistas (Draft PR).",
+    "how": "Limpeza ponta a ponta de assets, widgets, catálogo, SKUs, Edge Function validate-trial e exportação LGPD mantendo compatibilidade do schema SQLite v8 e migrations RLS, validada em Docker Flutter com dart format --set-exit-if-changed . (170 arquivos), dart analyze (0 issues) e 116/116 testes aprovados, além de auditoria grep sem referências residuais nem blocos else.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "MFA TOTP (AAL2)", "Edge Functions (TypeScript)", "Google Play Billing / AdMob", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "Prévio",
+    "what": "Conclusão e merge integral da v1 do Prévio na main: Design System 60-30-10 offline, Controle Mensal Previsto vs. Realizado, Lançamentos/Simulação com parcelas exatas, Financiamentos SAC/Price com amortização, Projeção Multi-Meses (12-48m), Planos & Aposentadoria com juros compostos, Compartilhamento 2FA (AAL2), Trial 3 dias validado no servidor + Billing + Temas Estáticos, LGPD end-to-end e build Android release (.aab).",
+    "how": "Migrações incrementais Drift v1 -> v8 e 7 migrations SQL com RLS estrito por workspace_id e centavos inteiros (bigint/int), validação integral em Docker Flutter (dart format --set-exit-if-changed em 174 arquivos, dart analyze zerado, 121/121 testes aprovados e flutter build appbundle --release gerando o .aab de release), checagem de sintaxe Node nas Edge Functions TypeScript e merges sequenciais com CI verde no GitHub Actions.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "MFA TOTP (AAL2)", "Edge Functions (TypeScript)", "Google Play Billing / AdMob", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "Prévio",
+    "what": "Evolução da fundação Drift v2 e Supabase RLS para workspaces de até 2 usuários, gerador UUID v7, consolidação modular no AppShell, remoção total de temas animados e cobertura LGPD de workspaces (Draft PR).",
+    "how": "Migração SQLite v1 -> v2 preservando dados locais e adicionando Workspaces/WorkspaceMembers com limite de 2 usuários, migration PostgreSQL com funções SECURITY DEFINER anti-recursão e RLS estrito, remoção integral de sprite sheets e animações mantendo apenas fundos estáticos com FilterQuality.none, e expansão da exportação JSON/CSV + exclusão remota LGPD — validados em Docker Flutter (64/64 testes, dart analyze zerado) e checagem TypeScript.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "Edge Functions (TypeScript)", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "Prévio",
+    "what": "Alinhamento arquitetural e documental para os módulos definitivos: controle mensal Previsto vs. Realizado, parcelamentos com Modo Simulação, financiamentos SAC/Price com amortização, projeção multi-meses, Planos unificados, temas estáticos e workspaces para até 2 usuários.",
+    "how": "Padronização das entidades centrais (workspaces, workspace_members, categories, category_budgets, transactions, financing_contracts, plans e plan_contributions) com UUID v7, autoria (created_by) e RLS estrito por workspace, definição explícita de temas exclusivamente estáticos (FilterQuality.none) e validação completa no CI (dart format, dart analyze e 58/58 testes).",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-10",
+    "project": "Prévio",
+    "what": "Consolidação e merge integral da Fase 2 na branch main: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo (AAL1/AAL2), bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first e exclusão de conta em 1 clique).",
+    "how": "Integração unificada de AuthGate (sessão + MFA AAL2 + bloqueio biométrico) e SettingsView (MFA + biometria + privacidade LGPD) após revisão dos PRs, validada em Docker Flutter (dart format, dart analyze sem issues, 58/58 testes passando), checagem de sintaxe TypeScript da Edge Function delete-account e CI verde no GitHub Actions.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase Auth", "MFA TOTP", "Biometria local", "Edge Functions (TypeScript)", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-03",
+    "project": "Prévio",
+    "what": "Conclusão da Fase 2 em Draft PRs: autenticação E-mail/Senha e Google Sign-In, MFA TOTP nativo via Supabase, bloqueio biométrico local opcional e conformidade LGPD (exportação JSON/CSV offline-first + exclusão em 1 clique).",
+    "how": "Fluxo de autenticação via Riverpod sincronizado no Drift com suporte a modo offline-first, enrollment e challenge TOTP (QR Code vetorial e gerenciamento AAL2), bloqueio local com local_auth e fallback de logout, exportação JSON versionada / RFC 4180 CSV direto do SQLite local e exclusão definitiva por Edge Function TypeScript validando JWT — validados com dart format, dart analyze (0 issues), suítes Flutter test e checagem de sintaxe TypeScript.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase Auth", "MFA TOTP", "Edge Functions (TypeScript)", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-03",
+    "project": "Prévio",
+    "what": "Conclusão da Fase 1 em Draft PRs: identidade visual e vitrine Google Play, catálogo de temas pixel art piloto com controle de animações e fundação offline-first com Drift (SQLite) + Supabase RLS.",
+    "how": "Geração e validação de 3 opções de logo e assets Play Store (1024x1024 e 1024x500), dois temas pixel art originais (4 quadros alinhados) renderizados com FilterQuality.none, schema local Drift com DAOs/providers Riverpod validado em memória, cliente Supabase via --dart-define operando offline e migration PostgreSQL com ENABLE/FORCE ROW LEVEL SECURITY — todos validados no Docker/CI com dart format, dart analyze (0 issues) e flutter test.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Drift (SQLite)", "Supabase", "PostgreSQL (RLS)", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-02",
+    "project": "Prévio",
+    "what": "Bootstrap do aplicativo mobile Flutter com arquitetura Feature-First + Riverpod, tema Material 3 (Light/Dark com figuras tabulares), contratos base e ativação integral do pipeline de CI.",
+    "how": "Scaffold Android/iOS em Flutter 3.44 / Dart 3.12, valores monetários tipados em centavos inteiros, análise estática estrita (strict-casts, strict-inference, strict-raw-types) e smoke tests cobrindo ProviderScope, tema, navegação e aritmética em centavos — validados no CI com dart format, dart analyze (0 issues) e flutter test (6/6 passando).",
+    "stack": ["Flutter", "Dart", "Riverpod", "Material 3", "GitHub Actions"]
+  },
+  {
     "date": "2026-12-02",
     "project": "Prévio",
     "what": "Configuração inicial do repositório, pipeline CI e quebra do backlog inicial em issues técnicas.",

@@ -22,6 +22,7 @@
       "TypeScript",
       "Flutter",
       "Dart",
+      "Riverpod",
       "SQLite (Drift)",
       "Supabase",
       "GitHub Actions",

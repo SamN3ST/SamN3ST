@@ -136,18 +136,6 @@ function buildReadme(profile, projects, updates) {
     '',
     ...recentUpdates.map(buildUpdateItem),
     '',
-    '<details>',
-    '<summary>Como atualizar este README</summary>',
-    '',
-    'Edite os arquivos em `data/` e execute:',
-    '',
-    '```bash',
-    'node scripts/generate-readme.mjs',
-    'node scripts/generate-readme.mjs --check',
-    '```',
-    '',
-    '</details>',
-    '',
   ].join('\n');
 }
 

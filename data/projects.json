@@ -37,28 +37,33 @@
     "slug": "previo-app",
     "name": "Prévio — Planejamento Financeiro Mobile",
     "visibility": "Repositório privado",
-    "status": "Fase inicial (estrutura e CI configurados)",
-    "problem": "Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas e aportes impactam o planejamento de longo prazo, além de falharem sem internet.",
+    "status": "v2 concluída na main (pronta para Teste Fechado na Google Play Store)",
+    "problem": "Muitos apps financeiros exigem acesso a contas bancárias e não deixam claro como metas, parcelamentos e dívidas impactam o planejamento multi-meses e a aposentadoria, além de falharem sem internet.",
     "approach": [
-      "Aplicativo Flutter organizado por funcionalidade (Feature-First) com gerenciamento de estado via Riverpod.",
-      "Persistência local offline-first em SQLite usando Drift, com valores financeiros modelados em centavos inteiros para evitar erros de ponto flutuante.",
-      "Backend no Supabase usando autenticação nativa e Row Level Security (RLS) para isolar os dados por usuário, sem integração bancária."
+      "Aplicativo Flutter (Android) Feature-First com Riverpod, Material 3 nativo (paletas Branco Saca e Preto Botânico, sem temas Pixel Art, zero cores hardcoded fora do tema e UX clean em 4 abas com Modo Privacidade e Bottom Sheet guiado Lançar/Simular).",
+      "Persistência Offline-First em SQLite via Drift com migração incremental v1 -> v11 (workspaces para até 2 usuários com isLocalOnly e UUID v7, categorias com exclusão segura/destaque na Home, orçamentos mensais, regras temporais, parcelas exatas, financiamentos SAC/Price, planos com Histórico de Conquistas, convites 2FA e entitlements) estritamente em centavos inteiros (int).",
+      "Backend Supabase com 10 migrations PostgreSQL usando Row Level Security (ENABLE e FORCE ROW LEVEL SECURITY) anti-recursão via funções SECURITY DEFINER por workspace_id, Edge Functions TypeScript (delete-account LGPD e validate-trial) e zero integração bancária.",
+      "Segurança e monetização prontas para loja: Auth Gate obrigatório (E-mail/Senha, Google Sign-In ou Acesso Anônimo Local isolado), MFA TOTP nativo (AAL2 exigido no compartilhamento bloqueado no anônimo), biometria local opcional, exportação LGPD JSON/CSV RFC 4180, trial de 72h (servidor ou local com guarda monotônica anti-retrocesso), AdMob discreto e compra única remove_ads_lifetime via Google Play Billing."
     ],
     "validation": [
-      "Pipeline de CI no GitHub Actions configurado para rodar formatação (dart format), análise estática (dart analyze) e testes (flutter test) em Pull Requests.",
-      "Escopo dividido em issues técnicas menores com dependências mapeadas antes de codar as telas."
+      "Pipeline de CI no GitHub Actions verde em todos os merges até a main (v1 e v2), validado na main limpa em Docker Flutter (dart format --set-exit-if-changed . em 177 arquivos, dart analyze com 0 issues e 137/137 testes aprovados sem skips).",
+      "Cobertura unitária e de widgets para aritmética exata em centavos, migrações SQLite reais (v1 até v11), Auth Gate + Acesso Anônimo Local, UX 4 abas + Modo Privacidade, CRUD/exclusão segura de categorias, Bottom Sheet guiado em tertiary, SAC/Price, projeção multi-meses, Planos Ativos/Conquistas, bloqueio anônimo no compartilhamento 2FA, trial local/remoto protegido + AdMob e conformidade LGPD.",
+      "Checagem sintática das Edge Functions TypeScript (delete-account e validate-trial) e geração verificada do pacote Android release (flutter build appbundle --release -> app-release.aab)."
     ],
     "knownLimitations": [
-      "Projeto em estágio inicial: a estrutura do repositório, governança e CI estão prontos, mas as telas, o schema local no Drift e o motor de cálculo ainda serão implementados nas próximas issues.",
-      "Ainda não há sincronização offline-para-nuvem nem exportação JSON/CSV implementadas."
+      "Publicação efetiva na Google Play Store aguarda geração local da keystore de produção fora do Git e execução do Teste Fechado (12 testadores por 14 dias corridos).",
+      "Publicação na Apple App Store (iOS) permanece fora do escopo."
     ],
     "stack": [
       "Flutter",
       "Dart",
       "Riverpod",
+      "Material 3",
       "Drift (SQLite)",
-      "Supabase",
-      "PostgreSQL",
+      "Supabase (PostgreSQL + RLS)",
+      "Supabase Auth + MFA TOTP",
+      "Supabase Edge Functions",
+      "Google Play Billing / AdMob",
       "GitHub Actions"
     ]
   }
