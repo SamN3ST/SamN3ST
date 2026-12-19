@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-19",
+    "project": "Prévio",
+    "what": "Conclusão e merge na main das melhorias de autenticação e identidade visual (Issues #55 a #58 e #63, incluindo PR #65 aprovado e mesclado na main): bootstrap seguro do Supabase no startup (app e preview) com diagnóstico offline/falha e suporte opcional a .env, adoção definitiva do emblema oficial Degraus e Broto (logo_option_3) em todo o sistema com exclusão das opções experimentais anteriores, logo vetorial PrevioLogo redesenhado com splash screen nativa Light/Dark e ícones Android/Web PWA, fundo PrevioAuthBackground integrando feature_graphic.png com scrim adaptativo Light/Dark e halo de legibilidade no topo e redesenho completo da tela de abertura/login com seletor em 2 abas, Bottom Sheet de recuperação, requisitos em tempo real, botão Google vetorial e hierarquia 60-30-10.",
+    "how": "Inicialização assíncrona resiliente do cliente Supabase injetada no ProviderScope com fallback offline-first preservado, regeneração dos lançadores Android (mipmap-*), favicon/ícones Web e splash_mark transparente em safe zone Android 12, camada raster feature_graphic sobreposta por CustomPainter com gradientes exclusivamente derivados dos tokens do ColorScheme (Branco Saca / Preto Botânico) em RepaintBoundary e validações completas em Docker Flutter e GitHub Actions (dart format --set-exit-if-changed em 185 arquivos, dart analyze --fatal-infos com 0 issues, 151/151 testes aprovados e auditoria estática sem else nem cores hex hardcoded).",
+    "stack": ["Flutter", "Dart", "Riverpod", "Material 3", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "Supabase Auth + MFA TOTP", "Google Play Billing / AdMob", "GitHub Actions"]
+  },
+  {
     "date": "2026-12-14",
     "project": "Prévio",
     "what": "Conclusão e merge integral da v2 do Prévio na main (Issues #38 a #45): Design System Material 3 nativo (Branco Saca e Preto Botânico), Auth Gate obrigatório com Acesso Anônimo Local isolado, UX clean em 4 abas com Modo Privacidade, CRUD e exclusão segura de categorias com destaque na Home, Bottom Sheet guiado Lançar/Simular em tertiary, Orçamento segmentado com Financiamentos SAC/Price e Projeção Multi-Meses, Planos com Histórico de Conquistas, bloqueio estrito de compartilhamento no anônimo e monetização limpa com trial protegido de 72h.",
