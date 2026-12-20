@@ -2,6 +2,13 @@
   {
     "date": "2026-12-19",
     "project": "Prévio",
+    "what": "Hotfix de autenticação/MFA mesclado na main (PR #85): eliminação do loop infinito de refreshSession após login (MfaController observando o objeto inteiro de sessão combinado ao refresh interno de listFactors no gotrue) e proteção contra eventos initialSession nulos tardios.",
+    "how": "Igualdade por valor (@immutable, == e hashCode) em AuthUser, AuthFailure e AuthSessionState, seletores Riverpod granulares em MfaController/workspace/onboarding, guarda idempotente de tokenRefreshed e testes de regressão em Docker Flutter e GitHub Actions (203 arquivos formatados, dart analyze --fatal-infos com 0 issues e 181/181 testes aprovados), além de validação ponta a ponta no ambiente web.",
+    "stack": ["Flutter", "Dart", "Riverpod", "Supabase Auth + MFA TOTP", "GitHub Actions"]
+  },
+  {
+    "date": "2026-12-19",
+    "project": "Prévio",
     "what": "Conclusão e merge na main da Onda 2 de evolução do Prévio (Issues #80 / PR #82, #75 / PR #83 e #73 / PR #84): fluxo pós-confirmação de e-mail com deep links Android (login-callback e reset-callback), tela de confirmação pendente com reenvio, tratamento de links expirados e tela de redefinição de senha em recuperação (#80); exclusividade mútua entre lançamentos Únicos, Parcelados e Fixos/Recorrentes com exclusão com escopo (somente este mês, este e próximos ou todos), evolução Drift v12 (end_month e recurring_exceptions), 11ª migration PostgreSQL RLS e eventos de alívio de fim de recorrência na projeção multi-meses (#75); fluxo de boas-vindas com cadastro de nome, assistente guiado de 4 passos ou início em branco, banner dispensável de primeiros passos, destaque de Renda líquida prevista com ajuda contextual e edição de nome nas Configurações (#73).",
     "how": "Merges sequenciais via Pull Request com CI verde no GitHub Actions e validação integrada em Docker Flutter (dart format --set-exit-if-changed . em 203 arquivos sem alterações, dart analyze --fatal-infos com 0 issues, 179/179 testes aprovados sem skips e auditoria estática sem else nem cores hardcoded fora do tema), cobrindo callbacks de autenticação, migração SQLite v11 -> v12, resolução/exclusão de recorrências e jornada de onboarding em Light e Dark Mode.",
     "stack": ["Flutter", "Dart", "Riverpod", "Material 3", "Drift (SQLite)", "Supabase (PostgreSQL + RLS)", "Supabase Auth + MFA TOTP", "Supabase Edge Functions", "Google Play Billing / AdMob", "GitHub Actions"]
